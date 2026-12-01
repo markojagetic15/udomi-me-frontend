@@ -102,6 +102,7 @@ export const ListingForm = ({
   const description = watch('description') ?? '';
   const title = watch('title') ?? '';
   const { user, isAdmin } = useGlobalContext();
+  const [uploading, setUploading] = React.useState(false);
   // Private users rehome for free (backend: FEE_NOT_ALLOWED). A fee already
   // saved on an older post stays visible so it can be removed.
   const trusted = isAdmin || isVerifiedShelter(user);
@@ -110,11 +111,20 @@ export const ListingForm = ({
   const typeOptions = TYPE_OPTIONS.filter(
     (o) => o.type !== 'foster' || trusted
   );
+  // Backend moderation: private adoption posts only, a saved fee or not.
   const saleWarning =
-    isAdoption && !canCharge && looksLikeSale(title, description);
+    type === 'adoption' && !trusted && looksLikeSale(title, description);
 
   return (
-    <form onSubmit={submit} noValidate className='flex flex-col gap-5'>
+    <form
+      onSubmit={(e) => {
+        // Saving now would leave out the photos still on their way.
+        if (uploading) return e.preventDefault();
+        submit(e);
+      }}
+      noValidate
+      className='flex flex-col gap-5'
+    >
       {mode === 'create' && (
         <Section title={t('listingForm.typeTitle')}>
           <Controller
@@ -164,6 +174,7 @@ export const ListingForm = ({
               value={field.value}
               onChange={(imgs) => field.onChange(imgs)}
               error={errors.images?.message}
+              onBusyChange={setUploading}
             />
           )}
         />
@@ -568,6 +579,7 @@ export const ListingForm = ({
           type='submit'
           size='lg'
           loading={isPending}
+          disabled={uploading}
           className='flex-1 sm:flex-none sm:min-w-48'
         >
           {mode === 'create' ? t('listingForm.publish') : t('listingForm.save')}

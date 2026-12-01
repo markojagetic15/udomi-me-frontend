@@ -2,6 +2,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { BadgeCheck, Clock, XCircle } from 'lucide-react';
 import { Button, FormField, Input, Textarea } from '_shared';
 import {
@@ -11,32 +12,39 @@ import {
   useWithdrawShelter,
 } from '_entities/user';
 
-const schema = (t: (k: string) => string) =>
+const schema = (t: TFunction) =>
   yup.object({
     shelter_name: yup
       .string()
       .trim()
       .required(t('validation.required'))
-      .min(2)
-      .max(100),
+      .min(2, t('validation.min', { count: 2 }))
+      .max(100, t('validation.max', { count: 100 })),
     shelter_city: yup
       .string()
       .trim()
       .required(t('validation.required'))
-      .min(2)
-      .max(80),
+      .min(2, t('validation.min', { count: 2 }))
+      .max(80, t('validation.max', { count: 80 })),
     shelter_description: yup
       .string()
       .trim()
       .required(t('validation.required'))
       .min(20, t('shelter.descriptionMin'))
-      .max(2000),
+      .max(2000, t('validation.max', { count: 2000 })),
     shelter_website: yup
       .string()
       .trim()
       .url(t('validation.urlInvalid'))
       .optional(),
-    shelter_phone: yup.string().trim().max(30).optional(),
+    shelter_phone: yup
+      .string()
+      .trim()
+      .matches(/^.{6,30}$/, {
+        message: t('validation.phoneInvalid'),
+        excludeEmptyString: true,
+      })
+      .optional(),
     // Checksum is verified by the server (INVALID_IBAN).
     shelter_iban: yup
       .string()
@@ -50,6 +58,10 @@ const schema = (t: (k: string) => string) =>
       .string()
       .trim()
       .url(t('validation.urlInvalid'))
+      .matches(/^https:/i, {
+        message: t('validation.httpsRequired'),
+        excludeEmptyString: true,
+      })
       .optional(),
   });
 

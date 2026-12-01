@@ -1,7 +1,7 @@
 import { useAxios } from '_app';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { errorMessage, toast } from '_shared';
+import { errorMessage, errorStatus, toast } from '_shared';
 import type { Me } from '../../user';
 import { Listing } from '../model';
 
@@ -30,6 +30,9 @@ export const useFavoriteListing = () => {
     },
     onError: (e, _listing, ctx) => {
       queryClient.setQueryData(['me'], ctx?.previous);
+      // 404: no longer public (hidden, rejected, deleted) — show what's true.
+      if (errorStatus(e) === 404)
+        queryClient.invalidateQueries({ queryKey: ['listings'] });
       toast.error(errorMessage(e, t));
     },
     onSettled: () => {
@@ -63,7 +66,12 @@ export const useShowInterest = () => {
       queryClient.invalidateQueries({ queryKey: ['me'] });
       if (res.isInterested) toast.success(t('listing.interestSent'));
     },
-    onError: (e) => toast.error(errorMessage(e, t)),
+    onError: (e) => {
+      // 404: paused, adopted or no longer public since the page loaded.
+      if (errorStatus(e) === 404)
+        queryClient.invalidateQueries({ queryKey: ['listings'] });
+      toast.error(errorMessage(e, t));
+    },
   });
   return { showInterest: mutation.mutate, isPending: mutation.isPending };
 };

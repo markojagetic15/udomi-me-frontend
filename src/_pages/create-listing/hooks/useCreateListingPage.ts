@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useGlobalContext } from '_app';
 import { useCreateListing, ListingType } from '_entities/listing';
+import { isVerifiedShelter } from '_entities/user';
 import { AdminPoster, useListingForm } from '_features/listing-form';
 
 export const useCreateListingPage = () => {
@@ -9,8 +10,13 @@ export const useCreateListingPage = () => {
   const { user, isAdmin } = useGlobalContext();
   const [searchParams] = useSearchParams();
   const t = searchParams.get('type');
+  // The foster option exists for admins and verified shelters only.
   const initialType: ListingType =
-    t === 'lost' || t === 'found' || t === 'foster' ? t : 'adoption';
+    t === 'lost' ||
+    t === 'found' ||
+    (t === 'foster' && (isAdmin || isVerifiedShelter(user)))
+      ? t
+      : 'adoption';
   // Admin: post as a shelter (?shelter=<id> preselects it from the admin panel).
   const [poster, setPoster] = useState<AdminPoster>({
     shelterId: searchParams.get('shelter') ?? '',

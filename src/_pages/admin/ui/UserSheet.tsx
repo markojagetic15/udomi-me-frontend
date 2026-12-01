@@ -234,7 +234,7 @@ export const UserSheet = ({
                           {formatDateTime(r.created_at)}
                         </span>
                       </div>
-                      {r.listing && (
+                      {r.listing ? (
                         <button
                           type='button'
                           className='mt-1.5 font-medium hover:underline'
@@ -242,6 +242,10 @@ export const UserSheet = ({
                         >
                           {r.listing.title}
                         </button>
+                      ) : (
+                        <p className='mt-1.5 break-words text-muted-foreground'>
+                          {r.listing_title} ({t('messages.listingRemoved')})
+                        </p>
                       )}
                       <p className='text-xs text-muted-foreground'>
                         {t('admin.reporter')}:{' '}
@@ -286,8 +290,8 @@ export const UserSheet = ({
                           {r.listing.title}
                         </button>
                       ) : (
-                        <p className='mt-1.5 text-muted-foreground'>
-                          {t('messages.listingRemoved')}
+                        <p className='mt-1.5 break-words text-muted-foreground'>
+                          {r.listing_title} ({t('messages.listingRemoved')})
                         </p>
                       )}
                     </div>

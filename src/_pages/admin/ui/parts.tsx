@@ -8,6 +8,7 @@ import {
   useAdminDeleteUser,
   useReviewListing,
 } from '_entities/admin';
+import { doneKind } from '_entities/listing';
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -90,9 +91,7 @@ export const ListingStatusBadge = ({ l }: { l: ListingLike }) => {
   if (l.is_adopted)
     return (
       <Badge variant='success'>
-        {l.listing_type === 'adoption'
-          ? t('listing.adopted')
-          : t('listing.reunited')}
+        {t(`listing.${doneKind(l.listing_type)}`)}
       </Badge>
     );
   if (l.is_active === false)

@@ -1,4 +1,5 @@
 export * from './lib/utils';
+export * from './lib/safe-path';
 export * from './lib/format';
 export * from './lib/photon';
 export * from './lib/theme';

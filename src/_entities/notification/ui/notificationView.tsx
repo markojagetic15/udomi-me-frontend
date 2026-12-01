@@ -9,6 +9,7 @@ import {
   HandCoins,
   Heart,
   HeartHandshake,
+  Images,
   PawPrint,
   Hourglass,
   MessageCircle,
@@ -89,6 +90,15 @@ export const notificationView = (n: AppNotification, t: TFunction) => {
           name: d.from_name,
         }),
         href: '/admin?tab=approvals',
+      };
+    case 'listing_photos_changed':
+      return {
+        icon: <Images />,
+        text: t('notifications.listingPhotosChanged', {
+          title: d.listing_title,
+          name: d.from_name,
+        }),
+        href: `/admin?tab=pets&pet=${d.listing_id}`,
       };
     case 'listing_approved':
       return {

@@ -15,7 +15,9 @@ export const ActionRow = ({
   const deleted =
     a.action === 'delete_user' ||
     a.action === 'delete_listing' ||
-    a.target_type === 'broadcast';
+    // Nothing to open for these (broadcasts, reports).
+    a.target_type === 'broadcast' ||
+    a.target_type === 'report';
   return (
     <div className='flex flex-col gap-0.5 px-4 py-3 text-sm sm:flex-row sm:items-center sm:gap-3'>
       <span className='shrink-0 text-xs tabular-nums text-muted-foreground sm:w-36'>

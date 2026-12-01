@@ -9,18 +9,27 @@ import {
   useChangePassword,
   useDeleteMe,
   useExportMe,
+  useRegenerateRecoveryCodes,
   useSetup2fa,
+  SECOND_FACTOR_RE,
+  TOTP_RE,
   useToggle2fa,
   useUpdateMe,
   UserAvatar,
 } from '_entities/user';
-import { uploadFile } from '_entities/resource';
+import {
+  IMAGE_ACCEPT,
+  isSupportedImage,
+  MAX_UPLOAD_BYTES,
+  uploadFile,
+} from '_entities/resource';
 import {
   changePasswordSchema,
   PasswordInput,
   PasswordStrength,
 } from '_features/auth';
 import { ShelterApplicationForm } from '_features/shelter';
+import { RecoveryCodesDialog } from './RecoveryCodesDialog';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -40,6 +49,7 @@ import {
   FormField,
   Input,
   Label,
+  Separator,
   Switch,
   toast,
 } from '_shared';
@@ -59,6 +69,10 @@ const ProfileCard = ({ me }: { me: Me }) => {
 
   const onAvatar = async (file?: File) => {
     if (!file) return;
+    if (!isSupportedImage(file))
+      return toast.error(t('upload.unsupported', { name: file.name }));
+    if (file.size > MAX_UPLOAD_BYTES)
+      return toast.error(t('upload.tooLarge', { name: file.name }));
     setUploading(true);
     const res = await uploadFile(file);
     setUploading(false);
@@ -115,9 +129,12 @@ const ProfileCard = ({ me }: { me: Me }) => {
             <input
               ref={fileRef}
               type='file'
-              accept='image/*'
+              accept={IMAGE_ACCEPT}
               hidden
-              onChange={(e) => onAvatar(e.target.files?.[0])}
+              onChange={(e) => {
+                onAvatar(e.target.files?.[0]);
+                e.target.value = '';
+              }}
             />
           </div>
           <div className='grid gap-4 sm:grid-cols-2'>
@@ -263,12 +280,16 @@ const PasswordCard = () => {
 };
 
 // Authenticator-app codes at login. Turning it on: get a secret (QR + text),
-// confirm with a code. Turning it off needs a current code too.
+// confirm with a code, save the recovery codes. Turning it off needs a current
+// code or a recovery code; new recovery codes need a code from the app.
 const TwoFactorCard = ({ me }: { me: Me }) => {
   const { t } = useTranslation();
   const [code, setCode] = React.useState('');
+  const [regenCode, setRegenCode] = React.useState('');
+  const [codes, setCodes] = React.useState<string[] | null>(null);
   const [qr, setQr] = React.useState('');
   const [serverError, setServerError] = React.useState('');
+  const [regenError, setRegenError] = React.useState('');
   const onError = (e: unknown) => {
     setCode('');
     setServerError(errorMessage(e, t));
@@ -284,16 +305,31 @@ const TwoFactorCard = ({ me }: { me: Me }) => {
   const done = (message: string) => () => {
     setCode('');
     setServerError('');
+    setRegenError('');
     reset();
     toast.success(message);
   };
   const enable = useToggle2fa('enable', {
-    onSuccess: done(t('settings.twoFactorEnabled')),
+    onSuccess: (recoveryCodes) => {
+      done(t('settings.twoFactorEnabled'))();
+      setCodes(recoveryCodes ?? null);
+    },
     onError,
   });
   const disable = useToggle2fa('disable', {
     onSuccess: done(t('settings.twoFactorDisabled')),
     onError,
+  });
+  const regenerate = useRegenerateRecoveryCodes({
+    onSuccess: (recoveryCodes) => {
+      setRegenCode('');
+      setRegenError('');
+      setCodes(recoveryCodes);
+    },
+    onError: (e) => {
+      setRegenCode('');
+      setRegenError(errorMessage(e, t));
+    },
   });
 
   React.useEffect(() => {
@@ -301,21 +337,28 @@ const TwoFactorCard = ({ me }: { me: Me }) => {
     QRCode.toDataURL(setup.otpauth_url, { margin: 1, width: 200 }).then(setQr);
   }, [setup]);
 
-  const codeInput = (
+  // Digits only: enabling and regenerating need the authenticator app.
+  const totpInput = (
+    id: string,
+    value: string,
+    onChange: (v: string) => void
+  ) => (
     <Input
-      value={code}
-      onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+      id={id}
+      value={value}
+      onChange={(e) => onChange(e.target.value.replace(/\D/g, '').slice(0, 6))}
       inputMode='numeric'
       autoComplete='one-time-code'
       placeholder='123456'
       className='max-w-[10rem] text-center font-mono tracking-[0.3em]'
     />
   );
-  const submit = (toggle: typeof enable.toggle2fa) => (e: React.FormEvent) => {
-    e.preventDefault();
-    setServerError('');
-    toggle({ code });
-  };
+  const errorText = (message: string) =>
+    message && (
+      <p role='alert' className='text-sm font-medium text-destructive'>
+        {message}
+      </p>
+    );
 
   return (
     <Card>
@@ -331,30 +374,82 @@ const TwoFactorCard = ({ me }: { me: Me }) => {
       </CardHeader>
       <CardContent className='flex max-w-md flex-col gap-4'>
         {me.totp_enabled ? (
-          <form
-            onSubmit={submit(disable.toggle2fa)}
-            className='flex flex-col gap-3'
-          >
-            <Label>{t('settings.twoFactorDisableLabel')}</Label>
-            {codeInput}
-            {serverError && (
-              <p className='text-sm font-medium text-destructive'>
-                {serverError}
-              </p>
-            )}
-            <Button
-              type='submit'
-              variant='outline'
-              className='self-start'
-              loading={disable.isPending}
-              disabled={code.length !== 6}
+          <>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!TOTP_RE.test(regenCode)) return;
+                setRegenError('');
+                regenerate.regenerate({ code: regenCode });
+              }}
+              className='flex flex-col gap-3'
             >
-              {t('settings.twoFactorDisable')}
-            </Button>
-          </form>
+              <div>
+                <p className='font-medium'>{t('settings.recoveryCodes')}</p>
+                <p className='text-sm text-muted-foreground'>
+                  {t('settings.recoveryHint')}
+                </p>
+              </div>
+              <Label htmlFor='totp-regen'>
+                {t('settings.twoFactorConfirmLabel')}
+              </Label>
+              {totpInput('totp-regen', regenCode, setRegenCode)}
+              {errorText(regenError)}
+              <Button
+                type='submit'
+                variant='outline'
+                className='self-start'
+                loading={regenerate.isPending}
+                disabled={!TOTP_RE.test(regenCode)}
+              >
+                {t('settings.recoveryRegenerate')}
+              </Button>
+            </form>
+            <Separator />
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!SECOND_FACTOR_RE.test(code)) return;
+                setServerError('');
+                disable.toggle2fa({ code: code.trim() });
+              }}
+              className='flex flex-col gap-3'
+            >
+              <Label htmlFor='totp-disable'>
+                {t('settings.twoFactorDisableLabel')}
+              </Label>
+              <Input
+                id='totp-disable'
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                autoComplete='one-time-code'
+                autoCapitalize='none'
+                autoCorrect='off'
+                spellCheck={false}
+                maxLength={24}
+                placeholder='123456'
+                className='max-w-[16rem] font-mono'
+              />
+              {errorText(serverError)}
+              <Button
+                type='submit'
+                variant='outline'
+                className='self-start'
+                loading={disable.isPending}
+                disabled={!SECOND_FACTOR_RE.test(code)}
+              >
+                {t('settings.twoFactorDisable')}
+              </Button>
+            </form>
+          </>
         ) : setup ? (
           <form
-            onSubmit={submit(enable.toggle2fa)}
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!TOTP_RE.test(code)) return;
+              setServerError('');
+              enable.toggle2fa({ code });
+            }}
             className='flex flex-col gap-3'
           >
             <p className='text-sm'>{t('settings.twoFactorScan')}</p>
@@ -373,18 +468,16 @@ const TwoFactorCard = ({ me }: { me: Me }) => {
                 {setup.secret}
               </code>
             </p>
-            <Label>{t('settings.twoFactorConfirmLabel')}</Label>
-            {codeInput}
-            {serverError && (
-              <p className='text-sm font-medium text-destructive'>
-                {serverError}
-              </p>
-            )}
+            <Label htmlFor='totp-enable'>
+              {t('settings.twoFactorConfirmLabel')}
+            </Label>
+            {totpInput('totp-enable', code, setCode)}
+            {errorText(serverError)}
             <div className='flex gap-2'>
               <Button
                 type='submit'
                 loading={enable.isPending}
-                disabled={code.length !== 6}
+                disabled={!TOTP_RE.test(code)}
               >
                 {t('settings.twoFactorEnable')}
               </Button>
@@ -395,11 +488,7 @@ const TwoFactorCard = ({ me }: { me: Me }) => {
           </form>
         ) : (
           <>
-            {serverError && (
-              <p className='text-sm font-medium text-destructive'>
-                {serverError}
-              </p>
-            )}
+            {errorText(serverError)}
             <Button
               className='self-start'
               loading={settingUp}
@@ -413,6 +502,7 @@ const TwoFactorCard = ({ me }: { me: Me }) => {
           </>
         )}
       </CardContent>
+      <RecoveryCodesDialog codes={codes} onClose={() => setCodes(null)} />
     </Card>
   );
 };

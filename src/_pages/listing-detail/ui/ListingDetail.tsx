@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   AlertTriangle,
@@ -129,7 +129,14 @@ const StatusBanner = ({ listing }: { listing: Listing }) => {
   return null;
 };
 
+// Keyed by id: following "similar pets" otherwise kept the previous listing's
+// revealed phone, map point, photo index and half-written message.
 export const ListingDetail = () => {
+  const { id } = useParams<{ id: string }>();
+  return <ListingView key={id} />;
+};
+
+const ListingView = () => {
   const { t } = useTranslation();
   const d = useListingDetail();
   const { run: setHidden, isPending: hiding } = useSetListingHidden();

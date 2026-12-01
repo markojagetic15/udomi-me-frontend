@@ -4,6 +4,7 @@ import {
   Gender,
   Listing,
   ListingInput,
+  ListingUpdate,
   isPetProfile,
   ListingType,
 } from '_entities/listing';
@@ -37,6 +38,9 @@ export const emptyListingForm = (
   email: '',
 });
 
+const toDate = (iso: string | null) =>
+  iso && dayjs(iso).isValid() ? new Date(iso) : null;
+
 export const listingToForm = (l: Listing): ListingFormValues => ({
   listing_type: l.listing_type,
   title: l.title,
@@ -44,8 +48,8 @@ export const listingToForm = (l: Listing): ListingFormValues => ({
   images: [...(l.images ?? [])].sort((a, b) => a.position - b.position),
   category: l.category ?? '',
   gender: l.gender ?? '',
-  date_of_birth: l.date_of_birth ? new Date(l.date_of_birth) : null,
-  event_date: l.event_date ? new Date(l.event_date) : null,
+  date_of_birth: toDate(l.date_of_birth),
+  event_date: toDate(l.event_date),
   size: l.size ? String(l.size) : '',
   breed: l.breed ?? '',
   is_vaccinated: !!l.is_vaccinated,
@@ -111,4 +115,38 @@ export const formToInput = (v: ListingFormValues): ListingInput => {
     phone_number: v.phone_number.trim() || undefined,
     email: v.email.trim() || undefined,
   };
+};
+
+const CLEARABLE = [
+  'date_of_birth',
+  'size',
+  'breed',
+  'medical_notes',
+  'address',
+  'city',
+  'phone_number',
+  'email',
+] as const;
+
+// The edit payload. The backend leaves omitted fields alone and clears the
+// ones sent as null, so null goes out only for a field that was prefilled and
+// is now empty. listing_type can't change after creation.
+export const formToUpdate = (
+  values: ListingFormValues,
+  original: Listing
+): ListingUpdate => {
+  const before = formToInput(listingToForm(original));
+  const data: ListingUpdate = formToInput(values);
+  delete data.listing_type;
+  CLEARABLE.forEach((k) => {
+    if (data[k] === undefined && before[k] !== undefined) data[k] = null;
+  });
+  // A retyped city that wasn't picked from the list has no coordinates: the
+  // old ones would pin the listing to the previous place.
+  const moved = data.city !== before.city || data.address !== before.address;
+  if (moved && data.lat === undefined && before.lat !== undefined) {
+    data.lat = null;
+    data.lng = null;
+  }
+  return data;
 };

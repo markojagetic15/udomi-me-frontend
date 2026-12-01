@@ -24,14 +24,17 @@ export const Login = () => {
           className='flex flex-col gap-4'
           noValidate
         >
-          <FormField label={t('auth.mfaCode')}>
+          <FormField label={t('auth.mfaCode')} hint={t('auth.mfaRecoveryHint')}>
             <Input
               value={mfa.code}
               onChange={(e) => mfa.setCode(e.target.value)}
-              inputMode='numeric'
               autoComplete='one-time-code'
+              autoCapitalize='none'
+              autoCorrect='off'
+              spellCheck={false}
+              maxLength={24}
               placeholder='123456'
-              className='text-center font-mono text-lg tracking-[0.4em]'
+              className='text-center font-mono text-lg tracking-wider'
               autoFocus
             />
           </FormField>
@@ -47,7 +50,7 @@ export const Login = () => {
             type='submit'
             size='lg'
             loading={mfa.isPending}
-            disabled={mfa.code.length !== 6}
+            disabled={!mfa.valid}
           >
             {t('auth.mfaVerify')}
           </Button>

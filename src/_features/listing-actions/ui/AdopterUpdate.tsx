@@ -2,7 +2,12 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Heart, ImagePlus, X } from 'lucide-react';
 import { Listing, useSubmitAdopterUpdate } from '_entities/listing';
-import { MAX_UPLOAD_BYTES, uploadFile } from '_entities/resource';
+import {
+  IMAGE_ACCEPT,
+  isSupportedImage,
+  MAX_UPLOAD_BYTES,
+  uploadFile,
+} from '_entities/resource';
 import { Button, Card, FormField, formatDate, Textarea, toast } from '_shared';
 
 // The new family's update (answer to the two-week follow-up), shown on the
@@ -58,7 +63,7 @@ export const AdopterUpdateForm = ({ listing: l }: { listing: Listing }) => {
 
   const attach = async (file: File | undefined) => {
     if (!file) return;
-    if (!file.type.startsWith('image/') || file.size > MAX_UPLOAD_BYTES) {
+    if (!isSupportedImage(file) || file.size > MAX_UPLOAD_BYTES) {
       toast.error(t('messages.photoInvalid'));
       return;
     }
@@ -142,7 +147,7 @@ export const AdopterUpdateForm = ({ listing: l }: { listing: Listing }) => {
           <input
             ref={fileRef}
             type='file'
-            accept='image/*'
+            accept={IMAGE_ACCEPT}
             className='hidden'
             onChange={(e) => {
               attach(e.target.files?.[0]);

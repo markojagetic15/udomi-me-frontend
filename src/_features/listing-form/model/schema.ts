@@ -70,6 +70,7 @@ export const listingSchema = (t: TFunction) =>
     gender: yup.string().required(t('validation.genderRequired')),
     date_of_birth: yup
       .date()
+      .typeError(t('validation.dateInvalid'))
       .nullable()
       .max(today(), t('validation.dateFuture'))
       .when('listing_type', {
@@ -78,6 +79,7 @@ export const listingSchema = (t: TFunction) =>
       }),
     event_date: yup
       .date()
+      .typeError(t('validation.dateInvalid'))
       .nullable()
       .max(today(), t('validation.dateFuture'))
       .when('listing_type', {

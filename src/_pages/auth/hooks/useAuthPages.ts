@@ -10,6 +10,7 @@ import {
   useLogin2fa,
   useRegister,
   useResetPassword,
+  SECOND_FACTOR_RE,
 } from '_entities/user';
 import {
   forgotSchema,
@@ -17,17 +18,13 @@ import {
   registerSchema,
   resetSchema,
 } from '_features/auth';
-import { errorMessage } from '_shared';
-
-// Same-site paths only (never an open redirect).
-const safeNext = (next: string | null) =>
-  next && next.startsWith('/') && !next.startsWith('//') ? next : '/browse';
+import { errorMessage, safePath } from '_shared';
 
 export const useLoginPage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const next = safeNext(searchParams.get('next'));
+  const next = safePath(searchParams.get('next'));
   const [serverError, setServerError] = useState(
     searchParams.get('error') === 'banned' ? t('errors.ACCOUNT_BANNED') : ''
   );
@@ -60,12 +57,15 @@ export const useLoginPage = () => {
     mfa: {
       active: mfa,
       code,
-      setCode: (v: string) => setCode(v.replace(/\D/g, '').slice(0, 6)),
+      // Authenticator code or recovery code, so letters and dashes stay.
+      setCode,
+      valid: SECOND_FACTOR_RE.test(code),
       isPending: isVerifying,
       onSubmit: (e: FormEvent) => {
         e.preventDefault();
+        if (!SECOND_FACTOR_RE.test(code)) return;
         setServerError('');
-        login2fa({ code });
+        login2fa({ code: code.trim() });
       },
       // MFA_EXPIRED means the 5-minute pending step ran out: start over.
       restart: () => {
@@ -86,15 +86,16 @@ export const useRegisterPage = () => {
     resolver: yupResolver(registerSchema(t)),
     defaultValues: { accept_terms: false },
   });
+  const next = safePath(searchParams.get('next'));
   const { register, isPending } = useRegister({
-    onSuccess: () =>
-      navigate(safeNext(searchParams.get('next')), { replace: true }),
+    onSuccess: () => navigate(next, { replace: true }),
     onError: (e) => setServerError(errorMessage(e, t)),
   });
   return {
     form,
     serverError,
     isPending,
+    next,
     onSubmit: form.handleSubmit((v) => {
       setServerError('');
       register({

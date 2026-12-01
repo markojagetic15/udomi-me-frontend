@@ -13,7 +13,7 @@ import { useRegisterPage } from '../hooks';
 
 export const Register = () => {
   const { t } = useTranslation();
-  const { form, serverError, isPending, onSubmit } = useRegisterPage();
+  const { form, serverError, isPending, next, onSubmit } = useRegisterPage();
   const {
     register,
     control,
@@ -37,6 +37,7 @@ export const Register = () => {
               <Input
                 {...register('first_name')}
                 autoComplete='given-name'
+                maxLength={50}
                 autoFocus
               />
             </FormField>
@@ -44,7 +45,11 @@ export const Register = () => {
               label={t('auth.lastName')}
               error={errors.last_name?.message}
             >
-              <Input {...register('last_name')} autoComplete='family-name' />
+              <Input
+                {...register('last_name')}
+                autoComplete='family-name'
+                maxLength={50}
+              />
             </FormField>
           </div>
           <FormField label={t('auth.email')} error={errors.email?.message}>
@@ -123,7 +128,7 @@ export const Register = () => {
         <p className='text-center text-sm text-muted-foreground'>
           {t('auth.haveAccount')}{' '}
           <Link
-            to='/login'
+            to={`/login${next !== '/browse' ? `?next=${encodeURIComponent(next)}` : ''}`}
             className='font-semibold text-primary hover:underline'
           >
             {t('auth.login')}

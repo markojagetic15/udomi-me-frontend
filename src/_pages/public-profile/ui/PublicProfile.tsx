@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Globe, MapPin, Phone, Settings } from 'lucide-react';
 import { ListingGrid, ListingGridSkeleton } from '_entities/listing';
@@ -20,7 +20,13 @@ import {
 import { ErrorPage } from '_pages/error';
 import { usePublicProfile } from '../hooks';
 
+// Keyed by id so the page number starts over for another user.
 export const PublicProfile = () => {
+  const { id } = useParams<{ id: string }>();
+  return <ProfileView key={id} />;
+};
+
+const ProfileView = () => {
   const { t } = useTranslation();
   const p = usePublicProfile();
   if (p.isLoading) return <PageLoader />;

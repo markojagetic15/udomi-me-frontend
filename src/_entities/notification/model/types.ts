@@ -13,7 +13,8 @@ export type NotificationType =
   | 'adoption_followup'
   | 'adoption_story_prompt'
   | 'adopter_update'
-  | 'shelter_donation_changed';
+  | 'shelter_donation_changed'
+  | 'listing_photos_changed';
 
 export interface AppNotification {
   id: string;

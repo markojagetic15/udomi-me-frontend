@@ -79,3 +79,9 @@ export const initials = (name: string) =>
 
 export const hasDonations = (u: PublicUser | null | undefined) =>
   !!u && !!(u.shelter_iban || u.shelter_donation_url);
+
+// Mirrors the backend DTOs (auth.controller.ts): authenticator code, and the
+// same or a recovery code (xxxx-xxxx-xxxx-xxxx) where one may stand in.
+export const TOTP_RE = /^\s*\d{3}\s?\d{3}\s*$/;
+export const SECOND_FACTOR_RE =
+  /^\s*(\d{3}\s?\d{3}|([0-9a-fA-F]{4}[-\s]?){3}[0-9a-fA-F]{4})\s*$/;

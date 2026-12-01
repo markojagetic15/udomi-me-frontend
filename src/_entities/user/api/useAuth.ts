@@ -1,5 +1,7 @@
 import { useAxios } from '_app';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import { errorMessage, toast } from '_shared';
 import { Me } from '../model';
 import { isMfaRequired, LoginResult } from './useTwoFactor';
 
@@ -95,10 +97,15 @@ export const useResetPassword = ({
   onError,
 }: { onSuccess?: () => void; onError?: (e: unknown) => void } = {}) => {
   const { axios } = useAxios();
+  const queryClient = useQueryClient();
   const mutation = useMutation({
     mutationFn: (dto: { token: string; password: string }) =>
       axios.post('/reset-password', dto),
-    onSuccess,
+    onSuccess: () => {
+      // The reset ends every session, possibly the one in this browser.
+      queryClient.invalidateQueries({ queryKey: ['me'] });
+      onSuccess?.();
+    },
     onError,
   });
   return { resetPassword: mutation.mutate, isPending: mutation.isPending };
@@ -120,10 +127,14 @@ export const useChangePassword = ({
 
 export const useLogout = () => {
   const { axios } = useAxios();
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const mutation = useMutation({
     mutationFn: () => axios.post('/logout'),
-    onSettled: () => {
+    // Only on success: after a failed request the session cookie is still
+    // there, and showing a logged-out page would be a lie.
+    onError: (e) => toast.error(errorMessage(e, t)),
+    onSuccess: () => {
       queryClient.setQueryData(['me'], null);
       queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== 'me' });
       window.location.href = '/';

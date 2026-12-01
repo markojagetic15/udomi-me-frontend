@@ -1,16 +1,22 @@
 import { useAxios } from '_app';
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { ConversationSummary } from '../model';
 
-export const useGetConversations = (page = 1) => {
+type ConversationsPage = {
+  conversations: ConversationSummary[];
+  meta: { totalPages: number };
+};
+
+// Newest first, 30 at a time.
+export const useGetConversations = () => {
   const { axios } = useAxios();
-  const getConversations = useQuery({
-    queryKey: ['conversations', page],
-    queryFn: async (): Promise<{
-      conversations: ConversationSummary[];
-      meta: { totalPages: number };
-    }> => axios.get(`/conversations?page=${page}&limit=30`),
-    placeholderData: keepPreviousData,
+  const getConversations = useInfiniteQuery({
+    queryKey: ['conversations', 'list'],
+    queryFn: async ({ pageParam }): Promise<ConversationsPage> =>
+      axios.get(`/conversations?page=${pageParam}&limit=30`),
+    initialPageParam: 1,
+    getNextPageParam: (last, pages) =>
+      pages.length < last.meta.totalPages ? pages.length + 1 : undefined,
     refetchInterval: 20_000,
   });
   return { getConversations };

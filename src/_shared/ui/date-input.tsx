@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { CalendarDays } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 import { cn } from '../lib/utils';
@@ -8,11 +9,15 @@ import { Popover, PopoverContent, PopoverTrigger } from './popover';
 
 dayjs.extend(customParseFormat);
 
+const isDate = (d: Date | null | undefined): d is Date =>
+  !!d && !Number.isNaN(d.getTime());
 const fmt = (d: Date | null | undefined) =>
-  d ? dayjs(d).format('DD.MM.YYYY') : '';
+  isDate(d) ? dayjs(d).format('DD.MM.YYYY') : '';
 
 // Typed or picked date in DD.MM.YYYY. Typing auto-inserts the dots;
-// onChange fires with a Date once the text is a complete valid date, or null.
+// onChange fires with null for an empty field, a Date once the text is a
+// complete valid date, and an Invalid Date for anything else, so that a typo
+// is reported by validation instead of being saved as "no date".
 export const DateInput = React.forwardRef<
   HTMLInputElement,
   {
@@ -31,13 +36,21 @@ export const DateInput = React.forwardRef<
     { value, onChange, fromYear = 1990, toDate, fromDate, className, ...aria },
     ref
   ) => {
+    const { t } = useTranslation();
     const [text, setText] = React.useState(fmt(value));
     const [open, setOpen] = React.useState(false);
+    // What the text field itself last reported; only other changes (form
+    // reset, import) rewrite the text, never the user's own typing.
+    const emitted = React.useRef(value);
+    const emit = (d: Date | null) => {
+      emitted.current = d;
+      onChange(d);
+    };
 
     React.useEffect(() => {
-      // Sync from outside unless the user is mid-typing an equivalent value.
-      if (!value || fmt(value) !== text) setText(fmt(value));
-      // eslint-disable-next-line react-hooks/exhaustive-deps
+      if (Object.is(value?.getTime(), emitted.current?.getTime())) return;
+      emitted.current = value;
+      setText(fmt(value));
     }, [value]);
 
     const handleText = (raw: string) => {
@@ -56,9 +69,9 @@ export const DateInput = React.forwardRef<
           d.isValid() &&
           (!toDate || !d.isAfter(toDate, 'day')) &&
           (!fromDate || !d.isBefore(fromDate, 'day'));
-        onChange(inRange ? d.toDate() : null);
+        emit(inRange ? d.toDate() : new Date(NaN));
       } else {
-        onChange(null);
+        emit(digits ? new Date(NaN) : null);
       }
     };
 
@@ -77,15 +90,15 @@ export const DateInput = React.forwardRef<
           <PopoverTrigger
             type='button'
             className='absolute right-1 top-1 flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground'
-            aria-label='Calendar'
+            aria-label={t('common.calendar')}
           >
             <CalendarDays className='h-4 w-4' />
           </PopoverTrigger>
           <PopoverContent className='w-auto p-3' align='end'>
             <Calendar
               mode='single'
-              selected={value ?? undefined}
-              defaultMonth={value ?? toDate}
+              selected={isDate(value) ? value : undefined}
+              defaultMonth={isDate(value) ? value : toDate}
               captionLayout='dropdown-buttons'
               fromYear={fromYear}
               toDate={toDate}
@@ -94,7 +107,7 @@ export const DateInput = React.forwardRef<
                 toDate ? toDate.getFullYear() : new Date().getFullYear() + 1
               }
               onSelect={(d) => {
-                onChange(d ?? null);
+                emit(d ?? null);
                 setText(fmt(d));
                 setOpen(false);
               }}

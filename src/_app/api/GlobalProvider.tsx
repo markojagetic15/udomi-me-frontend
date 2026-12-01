@@ -18,7 +18,9 @@ export const GlobalProvider = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <GlobalContext.Provider
-      value={{ user: getMe.data ?? null, isAuthLoading: getMe.isLoading }}
+      // Only the first /me blocks the app. `isLoading` turns true again when
+      // a logged-out /me is refetched, which unmounted the current page.
+      value={{ user: getMe.data ?? null, isAuthLoading: !getMe.isFetched }}
     >
       {children}
     </GlobalContext.Provider>
