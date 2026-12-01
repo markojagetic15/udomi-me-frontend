@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { PublicUser } from '../../user';
 import { useTranslation } from 'react-i18next';
 import { errorMessage, toast } from '_shared';
-import { Listing, ListingInput, ReportReason } from '../model';
+import { Listing, ListingInput, ListingUpdate, ReportReason } from '../model';
 
 // Every write to a listing refreshes browse results, the owner's list and the
 // single-listing cache.
@@ -13,6 +13,7 @@ const useInvalidateListings = () => {
     Promise.all([
       queryClient.invalidateQueries({ queryKey: ['listings'] }),
       queryClient.invalidateQueries({ queryKey: ['my-listings'] }),
+      queryClient.invalidateQueries({ queryKey: ['favorites'] }),
       queryClient.invalidateQueries({ queryKey: ['user'] }),
     ]);
 };
@@ -48,7 +49,7 @@ export const useUpdateListing = ({ onSuccess }: Opts<Listing> = {}) => {
       data,
     }: {
       id: string;
-      data: Partial<ListingInput>;
+      data: ListingUpdate;
     }): Promise<{ listing: Listing }> => axios.put(`/listings/${id}`, data),
     onSuccess: async ({ listing }) => {
       await invalidate();

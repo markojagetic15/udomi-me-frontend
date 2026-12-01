@@ -186,7 +186,13 @@ export const FilterPanel = ({
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value='city'>{t('filters.onlyThisCity')}</SelectItem>
+              {/* "Near me" is not a city name to search by. */}
+              <SelectItem
+                value='city'
+                disabled={filters.city === t('filters.nearMe')}
+              >
+                {t('filters.onlyThisCity')}
+              </SelectItem>
               {RADII.map((r) => (
                 <SelectItem key={r} value={String(r)}>
                   {t('filters.withinKm', { km: r })}

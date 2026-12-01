@@ -34,6 +34,24 @@ const COUNTRIES: { code: string; name: { hr: string; en: string } }[] = [
   { code: 'hu', name: { hr: 'Mađarska', en: 'Hungary' } },
 ];
 
+// Back from a saved address ("area, city, country") to the three fields.
+const parse = ({ address, city }: LocationValue) => {
+  const parts = address.split(',').map((p) => p.trim());
+  const country = COUNTRIES.find((c) =>
+    Object.values(c.name).includes(parts[parts.length - 1])
+  );
+  return {
+    country: country?.code ?? 'hr',
+    area:
+      parts[0] && parts[0] !== city && !(country && parts.length === 1)
+        ? parts[0]
+        : '',
+  };
+};
+
+const pointOf = ({ lat, lng }: LocationValue) =>
+  lat != null && lng != null ? { lat, lng } : null;
+
 export const LocationPicker = ({
   value,
   onChange,
@@ -45,20 +63,10 @@ export const LocationPicker = ({
 }) => {
   const { t, i18n } = useTranslation();
   const lang = i18n.language === 'en' ? 'en' : 'hr';
-  const [country, setCountry] = React.useState('hr');
+  const [country, setCountry] = React.useState(() => parse(value).country);
   const [cityText, setCityText] = React.useState(value.city);
-  const [areaText, setAreaText] = React.useState(() => {
-    const first = value.address.split(',')[0]?.trim();
-    return first && first !== value.city ? first : '';
-  });
-  const [cityPoint, setCityPoint] = React.useState<{
-    lat: number;
-    lng: number;
-  } | null>(
-    value.lat != null && value.lng != null
-      ? { lat: value.lat, lng: value.lng }
-      : null
-  );
+  const [areaText, setAreaText] = React.useState(() => parse(value).area);
+  const [cityPoint, setCityPoint] = React.useState(() => pointOf(value));
   const countryName =
     COUNTRIES.find((c) => c.code === country)?.name[lang] ?? '';
   const ids = {
@@ -68,8 +76,12 @@ export const LocationPicker = ({
   };
 
   React.useEffect(() => {
-    // Edit form loads asynchronously — adopt the initial value once it arrives.
-    if (value.city && !cityText) setCityText(value.city);
+    // Set from outside (admin import, possibly a second one): our own typing
+    // already matches.
+    if (value.city === cityText) return;
+    setCityText(value.city);
+    setAreaText(parse(value).area);
+    setCityPoint(pointOf(value));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value.city]);
 

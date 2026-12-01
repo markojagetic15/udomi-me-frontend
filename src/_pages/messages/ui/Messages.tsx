@@ -28,6 +28,7 @@ import {
   REACTIONS,
   TrustInfo,
 } from '_entities/messaging';
+import { IMAGE_ACCEPT } from '_entities/resource';
 import {
   isVerifiedShelter,
   publicName,
@@ -406,13 +407,26 @@ export const Messages = () => {
             {t('messages.empty')}
           </p>
         ) : (
-          p.conversations.map((conv) => (
-            <ConversationItem
-              key={conv.id}
-              c={conv}
-              active={conv.id === p.activeId}
-            />
-          ))
+          <>
+            {p.conversations.map((conv) => (
+              <ConversationItem
+                key={conv.id}
+                c={conv}
+                active={conv.id === p.activeId}
+              />
+            ))}
+            {p.hasMoreConversations && (
+              <Button
+                variant='ghost'
+                size='sm'
+                className='mt-1 w-full'
+                loading={p.loadingMoreConversations}
+                onClick={p.loadMoreConversations}
+              >
+                {t('messages.moreConversations')}
+              </Button>
+            )}
+          </>
         )}
       </div>
     </div>
@@ -531,8 +545,24 @@ export const Messages = () => {
       </div>
       {c?.other_trust && !c.is_support && <TrustStrip trust={c.other_trust} />}
 
-      <div className='flex-1 overflow-y-auto bg-background px-3 py-4 sm:px-6'>
+      <div
+        ref={p.scrollRef}
+        onScroll={p.onScroll}
+        className='flex-1 overflow-y-auto bg-background px-3 py-4 [overflow-anchor:none] sm:px-6'
+      >
         {c?.application && <ApplicationCard application={c.application} />}
+        {p.hasOlder && (
+          <div className='flex justify-center'>
+            <Button
+              variant='outline'
+              size='sm'
+              loading={p.isLoadingOlder}
+              onClick={p.loadOlder}
+            >
+              {t('messages.loadOlder')}
+            </Button>
+          </div>
+        )}
         {p.messagesLoading ? (
           <div className='flex justify-center py-10'>
             <Spinner />
@@ -606,7 +636,7 @@ export const Messages = () => {
           <input
             ref={fileRef}
             type='file'
-            accept='image/*'
+            accept={IMAGE_ACCEPT}
             className='hidden'
             onChange={(e) => {
               p.attach(e.target.files?.[0]);
@@ -629,7 +659,12 @@ export const Messages = () => {
             value={p.draft}
             onChange={(e) => p.setDraft(e.target.value)}
             onKeyDown={(e: React.KeyboardEvent) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
+              // Enter that confirms an IME composition isn't "send".
+              if (
+                e.key === 'Enter' &&
+                !e.shiftKey &&
+                !e.nativeEvent.isComposing
+              ) {
                 e.preventDefault();
                 p.send();
               }

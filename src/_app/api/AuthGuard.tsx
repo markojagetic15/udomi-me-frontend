@@ -1,4 +1,5 @@
 import { Navigate, useLocation } from 'react-router-dom';
+import { safePath } from '_shared/lib/safe-path';
 import { useGlobalContext } from './useGlobalContext';
 
 // AppLayout renders a loader until the /me query settles, so `user` here is final.
@@ -21,13 +22,7 @@ export const GuestRoute = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
   if (isLoggedIn) {
     const next = new URLSearchParams(location.search).get('next');
-    // Only same-site paths — never redirect to an arbitrary URL.
-    return (
-      <Navigate
-        to={next?.startsWith('/') && !next.startsWith('//') ? next : '/browse'}
-        replace
-      />
-    );
+    return <Navigate to={safePath(next)} replace />;
   }
   return <>{children}</>;
 };

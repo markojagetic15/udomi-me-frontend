@@ -30,13 +30,16 @@ export const ActiveFilters = ({
       remove: () =>
         update({ categories: filters.categories.filter((x) => x !== c) }),
     })),
-    ...(filters.city
+    // A saved search keeps the point and radius but not the city's name.
+    ...(filters.city || (filters.lat !== null && filters.radius)
       ? [
           {
             key: 'city',
-            label: filters.radius
-              ? `${filters.city} +${filters.radius} km`
-              : filters.city,
+            label: !filters.city
+              ? t('filters.withinKm', { km: filters.radius })
+              : filters.radius
+                ? `${filters.city} +${filters.radius} km`
+                : filters.city,
             remove: () =>
               update({ city: '', lat: null, lng: null, radius: null }),
           },

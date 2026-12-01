@@ -51,20 +51,46 @@ export const useToggle2fa = (
   {
     onSuccess,
     onError,
-  }: { onSuccess?: () => void; onError?: (e: unknown) => void } = {}
+  }: {
+    // `recovery_codes` come with enabling, and are never shown again.
+    onSuccess?: (recoveryCodes?: string[]) => void;
+    onError?: (e: unknown) => void;
+  } = {}
 ) => {
   const { axios } = useAxios();
   const queryClient = useQueryClient();
   const mutation = useMutation({
-    mutationFn: (dto: { code: string }): Promise<{ totp_enabled: boolean }> =>
+    mutationFn: (dto: {
+      code: string;
+    }): Promise<{ totp_enabled: boolean; recovery_codes?: string[] }> =>
       axios.post(`/me/2fa/${action}`, dto),
-    onSuccess: ({ totp_enabled }) => {
+    onSuccess: ({ totp_enabled, recovery_codes }) => {
       queryClient.setQueryData<Me>(['me'], (old) =>
         old ? { ...old, totp_enabled } : old
       );
-      onSuccess?.();
+      onSuccess?.(recovery_codes);
     },
     onError,
   });
   return { toggle2fa: mutation.mutate, isPending: mutation.isPending };
+};
+
+// A fresh set of recovery codes; the previous ones stop working.
+export const useRegenerateRecoveryCodes = ({
+  onSuccess,
+  onError,
+}: {
+  onSuccess?: (recoveryCodes: string[]) => void;
+  onError?: (e: unknown) => void;
+} = {}) => {
+  const { axios } = useAxios();
+  const mutation = useMutation({
+    mutationFn: (dto: {
+      code: string;
+    }): Promise<{ recovery_codes: string[] }> =>
+      axios.post('/me/2fa/recovery-codes', dto),
+    onSuccess: ({ recovery_codes }) => onSuccess?.(recovery_codes),
+    onError,
+  });
+  return { regenerate: mutation.mutate, isPending: mutation.isPending };
 };

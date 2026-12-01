@@ -15,7 +15,9 @@
     "retry": "Pokušaj ponovno",
     "save": "Spremi",
     "yes": "Da",
-    "no": "Ne"
+    "no": "Ne",
+    "done": "Gotovo",
+    "calendar": "Otvori kalendar"
   },
   "nav": {
     "account": "Moj račun",
@@ -423,10 +425,11 @@
     "add": "Dodaj",
     "cover": "Naslovna",
     "remove": "Ukloni fotografiju",
-    "hint": "Do {{max}} fotografija, JPG/PNG/HEIC do 15 MB.",
+    "hint": "Do {{max}} fotografija, JPG/PNG/WebP do 15 MB.",
     "limit": "Najviše {{max}} fotografija.",
     "tooLarge": "{{name}} je prevelika (najviše 15 MB).",
-    "failed": "Učitavanje {{name}} nije uspjelo."
+    "failed": "Učitavanje {{name}} nije uspjelo.",
+    "unsupported": "{{name}}: ova vrsta datoteke nije podržana. Koristite JPG, PNG, WebP ili GIF."
   },
   "messages": {
     "title": "Poruke",
@@ -460,7 +463,9 @@
     "blockedToast": "Korisnik je blokiran",
     "unblockedToast": "Korisnik je odblokiran",
     "youBlocked": "Blokirali ste ovog korisnika.",
-    "cantReply": "Ne možete više pisati u ovaj razgovor."
+    "cantReply": "Ne možete više pisati u ovaj razgovor.",
+    "loadOlder": "Učitaj starije poruke",
+    "moreConversations": "Prikaži više razgovora"
   },
   "notifications": {
     "markAllRead": "Označi sve pročitano",
@@ -482,7 +487,8 @@
     "adoptionFollowup": "Kako je {{title}} u novom domu? Javite nam uz fotografiju 🐾",
     "adoptionStoryPrompt": "Prošla su dva tjedna otkad je {{title}} udomljen. Dodajte kratku priču za Sretne priče?",
     "adopterUpdate": "{{name}} javlja kako je {{title}} 🐾",
-    "shelterDonationChanged": "{{name}} je promijenio IBAN za donacije"
+    "shelterDonationChanged": "{{name}} je promijenio IBAN za donacije",
+    "listingPhotosChanged": "{{name}} je dodao/la novu fotografiju za objavljenog ljubimca \"{{title}}\""
   },
   "profile": {
     "viewPublic": "Pogledaj javni profil",
@@ -536,9 +542,19 @@
     "twoFactorConfirmLabel": "Kod iz aplikacije",
     "twoFactorEnable": "Uključi",
     "twoFactorEnabled": "Prijava u dva koraka je uključena. Ostali uređaji su odjavljeni.",
-    "twoFactorDisableLabel": "Za isključivanje unesite trenutni kod iz aplikacije",
+    "twoFactorDisableLabel": "Za isključivanje upišite kod iz aplikacije ili kod za oporavak",
     "twoFactorDisable": "Isključi",
-    "twoFactorDisabled": "Prijava u dva koraka je isključena"
+    "twoFactorDisabled": "Prijava u dva koraka je isključena",
+    "recoveryCodes": "Kodovi za oporavak",
+    "recoveryHint": "Svaki vrijedi za jednu prijavu ako ostanete bez telefona. Izradom novih stari prestaju vrijediti.",
+    "recoveryRegenerate": "Izradi nove kodove",
+    "recoveryTitle": "Spremite kodove za oporavak",
+    "recoveryText": "Prikazuju se samo sada. Spremite ih na sigurno mjesto, odvojeno od telefona. Svaki kod vrijedi jednom.",
+    "recoveryCopy": "Kopiraj",
+    "recoveryDownload": "Preuzmi",
+    "recoveryCopied": "Kodovi su kopirani",
+    "recoveryCopyFailed": "Kopiranje nije uspjelo - označite kodove ili ih preuzmite",
+    "recoverySaved": "Spremio/la sam ove kodove"
   },
   "shelter": {
     "title": "Sklonište ili udruga",
@@ -612,7 +628,8 @@
     "mfaSubtitle": "Unesite 6-znamenkasti kod iz aplikacije za autentifikaciju.",
     "mfaCode": "Kod",
     "mfaVerify": "Potvrdi",
-    "mfaBack": "Natrag na prijavu"
+    "mfaBack": "Natrag na prijavu",
+    "mfaRecoveryHint": "Nemate telefon? Umjesto koda upišite jedan od kodova za oporavak."
   },
   "verify": {
     "banner": "Potvrdite e-mail adresu ({{email}}) kako biste mogli dodavati ljubimce i slati poruke.",
@@ -665,7 +682,8 @@
     "banOwner": "Blokiraj vlasnika",
     "action": {
       "hide_listing": "Ljubimac je sakriven",
-      "ban_user": "Vlasnik je blokiran"
+      "ban_user": "Vlasnik je blokiran",
+      "delete_listing": "Objava obrisana"
     },
     "noShelters": "Nema zahtjeva na čekanju",
     "approve": "Odobri",
@@ -739,7 +757,10 @@
       "message_user": "je poslao/la poruku korisniku",
       "broadcast_message": "je poslao/la poruku korisnicima:",
       "approve_listing": "je odobrio/la ljubimca",
-      "reject_listing": "je odbio/la ljubimca"
+      "reject_listing": "je odbio/la ljubimca",
+      "create_shelter": "je otvorio/la račun skloništa",
+      "shelter_invite": "je izdao/la poveznicu za lozinku za",
+      "shelter_donations": "je promijenio/la podatke za donacije za"
     },
     "tabMessages": "Poruke",
     "sendMessage": "Pošalji poruku",
@@ -848,7 +869,11 @@
     "firstNameRequired": "Upišite ime",
     "lastNameRequired": "Upišite prezime",
     "acceptTerms": "Za registraciju trebate prihvatiti uvjete",
-    "urlInvalid": "Upišite adresu s https://"
+    "urlInvalid": "Upišite adresu s https://",
+    "dateInvalid": "Upišite ispravan datum (DD.MM.GGGG) ili ostavite prazno",
+    "min": "Najmanje {{count}} znaka",
+    "max": "Najviše {{count}} znakova",
+    "httpsRequired": "Poveznica mora počinjati s https://"
   },
   "errors": {
     "generic": "Nešto nije u redu. Provjerite podatke i pokušajte ponovno.",
@@ -884,7 +909,11 @@
     "INVALID_2FA_CODE": "Kod nije ispravan. Provjerite vrijeme na mobitelu i upišite najnoviji kod.",
     "MFA_EXPIRED": "Korak prijave je istekao. Prijavite se ponovno.",
     "ADMIN_2FA_REQUIRED": "Za administraciju uključite prijavu u dva koraka u postavkama.",
-    "TWO_FACTOR_ALREADY_ON": "Prijava u dva koraka je već uključena."
+    "TWO_FACTOR_ALREADY_ON": "Prijava u dva koraka je već uključena.",
+    "TOO_MANY_2FA_ATTEMPTS": "Previše pokušaja s kodom. Pričekajte 15 minuta i pokušajte ponovno.",
+    "TWO_FACTOR_OFF": "Prijava u dva koraka nije uključena.",
+    "LISTING_DELETED": "Ta je objava već obrisana. Prijavu možete odbaciti ili blokirati korisnika.",
+    "CONFIRMATION_MISMATCH": "Upisani e-mail se ne podudara."
   },
   "errorPage": {
     "home": "Naslovnica",

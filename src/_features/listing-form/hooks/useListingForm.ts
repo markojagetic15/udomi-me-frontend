@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import { Resolver, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useTranslation } from 'react-i18next';
@@ -22,7 +22,11 @@ export const useListingForm = ({
   initialType?: ListingType;
   // New listings: prefill phone/email from the poster's profile.
   contact?: Pick<ListingFormValues, 'phone_number' | 'email'>;
-  onValid: (input: ReturnType<typeof formToInput>) => void;
+  // Receives the create payload and the raw values (edit builds its own).
+  onValid: (
+    input: ReturnType<typeof formToInput>,
+    values: ListingFormValues
+  ) => void;
 }) => {
   const { t } = useTranslation();
   const schema = useMemo(() => listingSchema(t), [t]);
@@ -34,14 +38,8 @@ export const useListingForm = ({
     mode: 'onTouched',
   });
 
-  // Edit page: the listing arrives after the first render.
-  useEffect(() => {
-    if (listing) form.reset(listingToForm(listing));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [listing?.id]);
-
   const submit = form.handleSubmit(
-    (values) => onValid(formToInput(values)),
+    (values) => onValid(formToInput(values), values),
     () => {
       // Bring the first invalid field into view on mobile.
       requestAnimationFrame(() =>

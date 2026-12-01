@@ -127,6 +127,23 @@ export interface ListingInput {
   source_url?: string;
 }
 
+// PUT /listings/:id: an omitted field is left alone, null clears it.
+export type ListingUpdate = {
+  [K in keyof ListingInput]?: K extends
+    | 'date_of_birth'
+    | 'size'
+    | 'breed'
+    | 'medical_notes'
+    | 'address'
+    | 'city'
+    | 'lat'
+    | 'lng'
+    | 'phone_number'
+    | 'email'
+    ? ListingInput[K] | null
+    : ListingInput[K];
+};
+
 export const firstImage = (l: Pick<Listing, 'images'>) =>
   [...(l.images ?? [])].sort((a, b) => a.position - b.position)[0]?.url ?? null;
 

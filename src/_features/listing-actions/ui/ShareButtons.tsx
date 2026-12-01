@@ -41,22 +41,29 @@ export const ShareButtons = ({ title }: { title: string }) => {
     }
   };
 
-  const native = typeof navigator !== 'undefined' && 'share' in navigator;
+  const native =
+    'share' in navigator && window.matchMedia('(pointer: coarse)').matches;
+
+  // A separate button: the menu trigger opens on pointerdown, so it would
+  // open underneath the system share sheet.
+  if (native)
+    return (
+      <Button
+        variant='outline'
+        size='icon'
+        aria-label={t('share.title')}
+        onClick={() => {
+          navigator.share({ title: text, url }).catch(() => undefined);
+        }}
+      >
+        <Share2 />
+      </Button>
+    );
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
-          variant='outline'
-          size='icon'
-          aria-label={t('share.title')}
-          onClick={(e) => {
-            if (native) {
-              e.preventDefault();
-              navigator.share({ title: text, url }).catch(() => undefined);
-            }
-          }}
-        >
+        <Button variant='outline' size='icon' aria-label={t('share.title')}>
           <Share2 />
         </Button>
       </DropdownMenuTrigger>

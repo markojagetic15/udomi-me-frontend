@@ -49,6 +49,7 @@ export const PlaceSearch = React.forwardRef<
     React.useEffect(() => {
       if (!open || disabled || value.trim().length < 2) {
         setResults([]);
+        setLoading(false);
         return;
       }
       const ctrl = new AbortController();

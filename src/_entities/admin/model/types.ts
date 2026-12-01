@@ -30,7 +30,10 @@ export interface AdminReport {
   created_at: string;
   resolved_at: string | null;
   reporter: AdminUser | null;
+  // null once the listing is deleted; the title and owner are kept.
   listing: AdminListing | null;
+  listing_title: string | null;
+  reported_user?: AdminUser | null;
 }
 
 export type AdminActionType =
@@ -46,7 +49,10 @@ export type AdminActionType =
   | 'message_user'
   | 'broadcast_message'
   | 'approve_listing'
-  | 'reject_listing';
+  | 'reject_listing'
+  | 'create_shelter'
+  | 'shelter_invite'
+  | 'shelter_donations';
 
 export interface AdminActionEntry {
   id: string;

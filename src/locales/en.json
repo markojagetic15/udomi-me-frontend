@@ -15,7 +15,9 @@
     "retry": "Try again",
     "save": "Save",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "done": "Done",
+    "calendar": "Open calendar"
   },
   "nav": {
     "account": "My account",
@@ -414,10 +416,11 @@
     "add": "Add",
     "cover": "Cover",
     "remove": "Remove photo",
-    "hint": "Up to {{max}} photos, JPG/PNG/HEIC up to 15 MB.",
+    "hint": "Up to {{max}} photos, JPG/PNG/WebP up to 15 MB.",
     "limit": "At most {{max}} photos.",
     "tooLarge": "{{name}} is too large (max 15 MB).",
-    "failed": "Uploading {{name}} failed."
+    "failed": "Uploading {{name}} failed.",
+    "unsupported": "{{name}}: this file type isn't supported. Use JPG, PNG, WebP or GIF."
   },
   "messages": {
     "title": "Messages",
@@ -451,7 +454,9 @@
     "blockedToast": "User blocked",
     "unblockedToast": "User unblocked",
     "youBlocked": "You've blocked this user.",
-    "cantReply": "You can no longer write in this conversation."
+    "cantReply": "You can no longer write in this conversation.",
+    "loadOlder": "Load older messages",
+    "moreConversations": "Show more conversations"
   },
   "notifications": {
     "markAllRead": "Mark all read",
@@ -473,7 +478,8 @@
     "adoptionFollowup": "How is {{title}} doing in the new home? Tell us, with a photo 🐾",
     "adoptionStoryPrompt": "It's been two weeks since {{title}} was adopted. Add a short story for Happy tails?",
     "adopterUpdate": "{{name}} sent an update about {{title}} 🐾",
-    "shelterDonationChanged": "{{name}} changed its donation IBAN"
+    "shelterDonationChanged": "{{name}} changed its donation IBAN",
+    "listingPhotosChanged": "{{name}} added a new photo to the live post \"{{title}}\""
   },
   "profile": {
     "viewPublic": "View public profile",
@@ -526,9 +532,19 @@
     "twoFactorConfirmLabel": "Code from the app",
     "twoFactorEnable": "Turn on",
     "twoFactorEnabled": "Two-factor login is on. Other devices have been logged out.",
-    "twoFactorDisableLabel": "To turn it off, enter a current code from the app",
+    "twoFactorDisableLabel": "To turn it off, enter a code from the app or a recovery code",
     "twoFactorDisable": "Turn off",
-    "twoFactorDisabled": "Two-factor login is off"
+    "twoFactorDisabled": "Two-factor login is off",
+    "recoveryCodes": "Recovery codes",
+    "recoveryHint": "Each one logs you in once if you lose your phone. Creating new codes cancels the old ones.",
+    "recoveryRegenerate": "Create new codes",
+    "recoveryTitle": "Save your recovery codes",
+    "recoveryText": "This is the only time they are shown. Keep them somewhere safe, separate from your phone. Each code works once.",
+    "recoveryCopy": "Copy",
+    "recoveryDownload": "Download",
+    "recoveryCopied": "Codes copied",
+    "recoveryCopyFailed": "Couldn't copy - select the codes or download them",
+    "recoverySaved": "I have saved these codes"
   },
   "shelter": {
     "title": "Shelter or rescue",
@@ -602,7 +618,8 @@
     "mfaSubtitle": "Enter the 6-digit code from your authenticator app.",
     "mfaCode": "Code",
     "mfaVerify": "Verify",
-    "mfaBack": "Back to login"
+    "mfaBack": "Back to login",
+    "mfaRecoveryHint": "Lost your phone? Enter one of your recovery codes instead."
   },
   "verify": {
     "banner": "Confirm your email address ({{email}}) to add pets and send messages.",
@@ -655,7 +672,8 @@
     "banOwner": "Ban owner",
     "action": {
       "hide_listing": "Pet hidden",
-      "ban_user": "Owner banned"
+      "ban_user": "Owner banned",
+      "delete_listing": "Post deleted"
     },
     "noShelters": "No pending requests",
     "approve": "Approve",
@@ -728,7 +746,10 @@
       "message_user": "messaged user",
       "broadcast_message": "messaged users:",
       "approve_listing": "approved the pet",
-      "reject_listing": "rejected the pet"
+      "reject_listing": "rejected the pet",
+      "create_shelter": "created a shelter account for",
+      "shelter_invite": "issued a password link to",
+      "shelter_donations": "changed donation details of"
     },
     "tabMessages": "Messages",
     "sendMessage": "Send message",
@@ -834,7 +855,11 @@
     "firstNameRequired": "Enter your first name",
     "lastNameRequired": "Enter your last name",
     "acceptTerms": "You need to accept the terms to sign up",
-    "urlInvalid": "Enter an address starting with https://"
+    "urlInvalid": "Enter an address starting with https://",
+    "dateInvalid": "Enter a valid date (DD.MM.YYYY) or leave it empty",
+    "min": "At least {{count}} characters",
+    "max": "At most {{count}} characters",
+    "httpsRequired": "The link must start with https://"
   },
   "errors": {
     "generic": "Something's not right. Check the details and try again.",
@@ -870,7 +895,11 @@
     "INVALID_2FA_CODE": "That code isn't right. Check the time on your phone and try the latest code.",
     "MFA_EXPIRED": "The login step expired. Log in again.",
     "ADMIN_2FA_REQUIRED": "Turn on two-factor login in your settings to use the admin panel.",
-    "TWO_FACTOR_ALREADY_ON": "Two-factor login is already on."
+    "TWO_FACTOR_ALREADY_ON": "Two-factor login is already on.",
+    "TOO_MANY_2FA_ATTEMPTS": "Too many code attempts. Wait 15 minutes and try again.",
+    "TWO_FACTOR_OFF": "Two-factor login is off.",
+    "LISTING_DELETED": "That post has already been deleted. You can dismiss the report or ban the user.",
+    "CONFIRMATION_MISMATCH": "The email you typed doesn't match."
   },
   "errorPage": {
     "home": "Home",

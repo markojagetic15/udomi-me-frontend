@@ -22,3 +22,16 @@ export const uploadFile = async (
 };
 
 export const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
+
+// What POST /upload can actually decode. HEIC is left out on purpose: the
+// server's image library has no HEVC decoder, and not listing it makes iPhones
+// hand over a JPEG instead.
+const IMAGE_TYPES = [
+  'image/jpeg',
+  'image/png',
+  'image/gif',
+  'image/webp',
+  'image/avif',
+];
+export const IMAGE_ACCEPT = IMAGE_TYPES.join(',');
+export const isSupportedImage = (file: File) => IMAGE_TYPES.includes(file.type);

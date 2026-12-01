@@ -9,7 +9,12 @@ import {
 import { ImagePlus, Loader2, Star, X } from 'lucide-react';
 import { cn, toast } from '_shared';
 import { Image } from '_entities/listing';
-import { MAX_UPLOAD_BYTES, uploadFile } from '_entities/resource';
+import {
+  IMAGE_ACCEPT,
+  isSupportedImage,
+  MAX_UPLOAD_BYTES,
+  uploadFile,
+} from '_entities/resource';
 
 const MAX_IMAGES = 8;
 
@@ -22,10 +27,13 @@ export const ImageUploader = ({
   value,
   onChange,
   error,
+  onBusyChange,
 }: {
   value: Image[];
   onChange: (images: Image[]) => void;
   error?: string;
+  // True while uploads run: saving then would silently leave them out.
+  onBusyChange?: (busy: boolean) => void;
 }) => {
   const { t } = useTranslation();
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -34,10 +42,18 @@ export const ImageUploader = ({
   // Uploads finish asynchronously; read the latest list, not a stale closure.
   const latest = React.useRef(value);
   latest.current = value;
+  const busy = pending.length > 0;
+  React.useEffect(() => {
+    onBusyChange?.(busy);
+  }, [busy, onBusyChange]);
 
   const addFiles = async (files: File[]) => {
     const room = MAX_IMAGES - latest.current.length - pending.length;
-    const images = files.filter((f) => f.type.startsWith('image/'));
+    const images = files.filter((f) => {
+      if (isSupportedImage(f)) return true;
+      toast.error(t('upload.unsupported', { name: f.name }));
+      return false;
+    });
     if (images.length > room)
       toast.error(t('upload.limit', { max: MAX_IMAGES }));
     const accepted = images.slice(0, Math.max(room, 0)).filter((f) => {
@@ -196,7 +212,7 @@ export const ImageUploader = ({
       <input
         ref={inputRef}
         type='file'
-        accept='image/*'
+        accept={IMAGE_ACCEPT}
         multiple
         hidden
         onChange={(e) => {
