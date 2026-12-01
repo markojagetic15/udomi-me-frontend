@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useLocation, useParams } from 'react-router-dom';
 import { useGlobalContext } from '_app';
 import { useGetPublicProfile, useGetUserListings } from '_entities/user';
 
@@ -9,6 +9,17 @@ export const usePublicProfile = () => {
   const [page, setPage] = useState(1);
   const { getPublicProfile } = useGetPublicProfile(id);
   const { getUserListings } = useGetUserListings(id, page);
+  const { hash } = useLocation();
+  const loaded = !!getPublicProfile.data;
+
+  // "Support the shelter" links land on #doniraj once the profile renders.
+  useEffect(() => {
+    if (loaded && hash === '#doniraj')
+      document
+        .getElementById('doniraj')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [loaded, hash]);
+
   return {
     profile: getPublicProfile.data,
     isLoading: getPublicProfile.isLoading,

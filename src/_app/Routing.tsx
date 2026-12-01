@@ -44,6 +44,8 @@ const page = <K extends string>(
 const Landing = page(() => import('_pages/landing'), 'Landing');
 const Browse = page(() => import('_pages/browse'), 'Browse');
 const LostFound = page(() => import('_pages/lost-found'), 'LostFound');
+const Foster = page(() => import('_pages/foster'), 'Foster');
+const LostPoster = page(() => import('_pages/poster'), 'LostPoster');
 const Stories = page(() => import('_pages/stories'), 'Stories');
 const ListingDetail = page(
   () => import('_pages/listing-detail'),
@@ -73,6 +75,8 @@ const VerifyEmail = page(() => import('_pages/auth'), 'VerifyEmail');
 const GoogleCallback = page(() => import('_pages/auth'), 'GoogleCallback');
 const Privacy = page(() => import('_pages/legal'), 'Privacy');
 const Terms = page(() => import('_pages/legal'), 'Terms');
+const SafeAdoption = page(() => import('_pages/legal'), 'SafeAdoption');
+const AdoptionContract = page(() => import('_pages/legal'), 'AdoptionContract');
 const ErrorPage = page(() => import('_pages/error'), 'ErrorPage');
 
 // Full-screen pages with their own layout (no header/footer).
@@ -117,11 +121,18 @@ const AppLayout = () => {
             <Route path='/' element={<Landing />} />
             <Route path='/browse' element={<Browse />} />
             <Route path='/lost-found' element={<LostFound />} />
+            <Route path='/foster' element={<Foster />} />
             <Route path='/stories' element={<Stories />} />
             <Route path='/animal/:id' element={<ListingDetail />} />
+            <Route path='/animal/:id/poster' element={<LostPoster />} />
             <Route path='/users/:id' element={<PublicProfile />} />
             <Route path='/privacy' element={<Privacy />} />
             <Route path='/terms' element={<Terms />} />
+            <Route path='/safe-adoption' element={<SafeAdoption />} />
+            <Route
+              path='/safe-adoption/contract'
+              element={<AdoptionContract />}
+            />
 
             <Route
               path='/login'

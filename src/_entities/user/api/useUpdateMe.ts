@@ -9,6 +9,7 @@ export interface UpdateMeInput {
   last_name?: string;
   language?: Language;
   email_notifications?: boolean;
+  phone?: string | null;
   avatar_url?: string | null;
 }
 

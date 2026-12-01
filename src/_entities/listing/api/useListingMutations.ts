@@ -1,5 +1,6 @@
 import { useAxios } from '_app';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { PublicUser } from '../../user';
 import { useTranslation } from 'react-i18next';
 import { errorMessage, toast } from '_shared';
 import { Listing, ListingInput, ReportReason } from '../model';
@@ -27,7 +28,9 @@ export const useCreateListing = ({ onSuccess }: Opts<Listing> = {}) => {
       axios.post('/listings', dto),
     onSuccess: async ({ listing }) => {
       await invalidate();
-      toast.success(t('toast.listingCreated'));
+      if (listing.review_status === 'pending')
+        toast.success(t('toast.listingPending'), { duration: 8000 });
+      else toast.success(t('toast.listingCreated'));
       onSuccess?.(listing);
     },
     onError: (e) => toast.error(errorMessage(e, t)),
@@ -49,7 +52,9 @@ export const useUpdateListing = ({ onSuccess }: Opts<Listing> = {}) => {
     }): Promise<{ listing: Listing }> => axios.put(`/listings/${id}`, data),
     onSuccess: async ({ listing }) => {
       await invalidate();
-      toast.success(t('toast.listingUpdated'));
+      if (listing.review_status === 'pending')
+        toast.success(t('toast.listingPendingAgain'), { duration: 8000 });
+      else toast.success(t('toast.listingUpdated'));
       onSuccess?.(listing);
     },
     onError: (e) => toast.error(errorMessage(e, t)),
@@ -99,10 +104,12 @@ export const useMarkAsAdopted = ({ onSuccess }: Opts = {}) => {
     mutationFn: ({
       id,
       adoption_story,
+      adopter_id,
     }: {
       id: string;
       adoption_story?: string;
-    }) => axios.post(`/listings/${id}/adopt`, { adoption_story }),
+      adopter_id?: string;
+    }) => axios.post(`/listings/${id}/adopt`, { adoption_story, adopter_id }),
     onSuccess: async () => {
       await invalidate();
       toast.success(t('toast.markedAdopted'));
@@ -133,6 +140,42 @@ export const useUpdateStory = ({ onSuccess }: Opts = {}) => {
     onError: (e) => toast.error(errorMessage(e, t)),
   });
   return { updateStory: mutation.mutate, isPending: mutation.isPending };
+};
+
+// People who messaged the owner about this pet, to name as the adopter.
+export const useAdopterCandidates = (id: string, enabled: boolean) => {
+  const { axios } = useAxios();
+  const query = useQuery({
+    queryKey: ['listings', id, 'adopters'],
+    queryFn: async (): Promise<{ candidates: PublicUser[] }> =>
+      axios.get(`/listings/${id}/adopters`),
+    enabled,
+  });
+  return { candidates: query.data?.candidates ?? [] };
+};
+
+// The adopter's answer to the two-week follow-up.
+export const useSubmitAdopterUpdate = ({ onSuccess }: Opts = {}) => {
+  const { axios } = useAxios();
+  const { t } = useTranslation();
+  const invalidate = useInvalidateListings();
+  const mutation = useMutation({
+    mutationFn: ({
+      id,
+      ...dto
+    }: {
+      id: string;
+      text: string;
+      image_url?: string;
+    }) => axios.put(`/listings/${id}/adopter-update`, dto),
+    onSuccess: async () => {
+      await invalidate();
+      toast.success(t('followup.thanks'));
+      onSuccess?.();
+    },
+    onError: (e) => toast.error(errorMessage(e, t)),
+  });
+  return { submitUpdate: mutation.mutate, isPending: mutation.isPending };
 };
 
 export const useReportListing = ({ onSuccess }: Opts = {}) => {

@@ -8,6 +8,7 @@ import {
   History,
   LayoutGrid,
   Mail,
+  Plus,
   Trash2,
 } from 'lucide-react';
 import { useAdminUserDetail, useSetUserBanned } from '_entities/admin';
@@ -32,6 +33,7 @@ import {
 } from '_shared';
 import { DeleteUserDialog, ListingStatusBadge, UserBadges } from './parts';
 import { MessageUserDialog } from './MessageUserDialog';
+import { ShelterDonationsDialog, ShelterInviteDialog } from './ShelterDialogs';
 import { ActionRow } from './ActivityTab';
 
 export const UserSheet = ({
@@ -119,6 +121,21 @@ export const UserSheet = ({
                 </Link>
               </Button>
               {u.id !== selfId && <MessageUserDialog user={u} />}
+              {u.account_type === 'shelter' && u.role !== 'admin' && (
+                <ShelterInviteDialog user={u} />
+              )}
+              {u.account_type === 'shelter' && (
+                <ShelterDonationsDialog user={u} />
+              )}
+              {u.account_type === 'shelter' &&
+                u.shelter_status === 'verified' &&
+                !u.is_banned && (
+                  <Button variant='outline' size='sm' asChild>
+                    <Link to={`/create-listing?shelter=${u.id}`}>
+                      <Plus /> {t('adminImport.addPet')}
+                    </Link>
+                  </Button>
+                )}
               {!protectedAccount && (
                 <>
                   <Button

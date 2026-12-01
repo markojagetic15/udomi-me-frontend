@@ -1,20 +1,31 @@
 import { useAxios } from '_app';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Me } from '../model';
+import { isMfaRequired, LoginResult } from './useTwoFactor';
 
 // Auth mutations. Errors are surfaced by the calling form (inline), so no
 // toast here.
 
+// With 2FA on, /login answers { mfa_required } and onMfaRequired runs instead
+// of onSuccess (the code step follows).
 export const useLogin = ({
   onSuccess,
+  onMfaRequired,
   onError,
-}: { onSuccess?: () => void; onError?: (e: unknown) => void } = {}) => {
+}: {
+  onSuccess?: () => void;
+  onMfaRequired?: () => void;
+  onError?: (e: unknown) => void;
+} = {}) => {
   const { axios } = useAxios();
   const queryClient = useQueryClient();
   const mutation = useMutation({
-    mutationFn: (dto: { email: string; password: string }): Promise<Me> =>
-      axios.post('/login', dto),
-    onSuccess: async () => {
+    mutationFn: (dto: {
+      email: string;
+      password: string;
+    }): Promise<LoginResult> => axios.post('/login', dto),
+    onSuccess: async (result) => {
+      if (isMfaRequired(result)) return onMfaRequired?.();
       await queryClient.invalidateQueries({ queryKey: ['me'] });
       onSuccess?.();
     },

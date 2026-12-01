@@ -13,7 +13,9 @@
     "previous": "Prethodno",
     "remove": "Ukloni",
     "retry": "Pokušaj ponovno",
-    "save": "Spremi"
+    "save": "Spremi",
+    "yes": "Da",
+    "no": "Ne"
   },
   "nav": {
     "account": "Moj račun",
@@ -32,7 +34,8 @@
     "publicProfile": "Javni profil",
     "register": "Registracija",
     "settings": "Postavke",
-    "stories": "Sretne priče"
+    "stories": "Sretne priče",
+    "foster": "Privremeni dom"
   },
   "category": {
     "dog": "Pas",
@@ -51,7 +54,8 @@
   "listingType": {
     "adoption": "Udomljavanje",
     "lost": "Izgubljen",
-    "found": "Pronađen"
+    "found": "Pronađen",
+    "foster": "Privremeni smještaj"
   },
   "age": {
     "weeks_one": "{{count}} tjedan",
@@ -89,7 +93,10 @@
     "paused": "Skriven",
     "photo": "Fotografija",
     "resume": "Ponovno prikaži",
-    "urgent": "Hitno"
+    "urgent": "Hitno",
+    "pendingReview": "Čeka odobrenje",
+    "rejected": "Nije odobren",
+    "placed": "Smješten"
   },
   "landing": {
     "badge": "Besplatno udomljavanje u Hrvatskoj",
@@ -251,7 +258,10 @@
     "hiddenBanner": "Ovaj ljubimac je uklonjen nakon prijave i nije javno vidljiv.",
     "adoptedBanner": "Ovaj ljubimac je pronašao dom! 🎉",
     "reunitedBanner": "Ova životinja vraćena je vlasniku! 🎉",
-    "pausedBanner": "Ovaj ljubimac je privremeno skriven i nije javno vidljiv."
+    "pausedBanner": "Ovaj ljubimac je privremeno skriven i nije javno vidljiv.",
+    "pendingBanner": "Ovaj ljubimac čeka odobrenje administratora i još nije javno vidljiv. Javit ćemo vam čim bude objavljen.",
+    "rejectedBanner": "Objava nije odobrena. Uredite je i spremite kako biste je ponovno poslali na pregled.",
+    "placedBanner": "Ova životinja ima privremeni dom! 🎉"
   },
   "contact": {
     "button": "Pošalji poruku ({{name}})",
@@ -262,7 +272,8 @@
     "template": {
       "adoption": "Pozdrav! Zanima me {{title}}. Je li još uvijek dostupan/na za udomljavanje? Rado bih se upoznao/la.",
       "lost": "Pozdrav! Mislim da sam vidio/la ljubimca \"{{title}}\".",
-      "found": "Pozdrav! Mislim da je \"{{title}}\" moj ljubimac."
+      "found": "Pozdrav! Mislim da je \"{{title}}\" moj ljubimac.",
+      "foster": "Pozdrav! Mogao/la bih privremeno primiti \"{{title}}\". Kako izgleda dogovor?"
     }
   },
   "report": {
@@ -283,30 +294,38 @@
   "adopt": {
     "title": {
       "adopted": "Označi kao udomljen",
-      "reunited": "Označi kao vraćen vlasniku"
+      "reunited": "Označi kao vraćen vlasniku",
+      "placed": "Označi kao smješten"
     },
     "description": {
       "adopted": "Čestitamo! Ljubimac nestaje iz pretrage i pojavljuje se među sretnim pričama.",
-      "reunited": "Divno! Ljubimac nestaje iz pretrage i pojavljuje se među sretnim pričama."
+      "reunited": "Divno! Ljubimac nestaje iz pretrage i pojavljuje se među sretnim pričama.",
+      "placed": "Super! Objava nestaje iz pretrage."
     },
     "confirm": {
       "adopted": "Udomljen je! 🎉",
-      "reunited": "Vraćen je! 🎉"
+      "reunited": "Vraćen je! 🎉",
+      "placed": "Ima privremeni dom! 🎉"
     },
     "menu": {
       "adopted": "Označi kao udomljen",
-      "reunited": "Označi kao vraćen"
+      "reunited": "Označi kao vraćen",
+      "placed": "Označi kao smješten"
     },
     "editStory": "Uredi priču",
     "story": "Kratka priča",
     "storyHint": "Prikazuje se na stranici Sretne priče.",
-    "storyPlaceholder": "Kako se snalazi u novom domu?"
+    "storyPlaceholder": "Kako se snalazi u novom domu?",
+    "adopter": "Tko je udomio?",
+    "adopterHint": "Za dva tjedna zamolit ćemo ga (samo obavijest na stranici) da javi kako se ljubimac snalazi.",
+    "adopterNone": "Netko drugi / ne želim reći"
   },
   "listingForm": {
     "createTitle": {
       "adoption": "Dodaj ljubimca za udomljavanje",
       "lost": "Prijava izgubljene životinje",
-      "found": "Prijava pronađene životinje"
+      "found": "Prijava pronađene životinje",
+      "foster": "Traži se privremeni dom"
     },
     "createSubtitle": "Objava je besplatna. Što više detalja, to brže pronalazi pravi dom.",
     "editTitle": "Uredi ljubimca",
@@ -314,12 +333,14 @@
     "type": {
       "adoption": "Udomljavanje",
       "lost": "Izgubljena",
-      "found": "Pronađena"
+      "found": "Pronađena",
+      "foster": "Privremeni smještaj"
     },
     "typeHint": {
       "adoption": "Tražim novi dom za životinju",
       "lost": "Moj ljubimac je nestao",
-      "found": "Pronašao/la sam životinju"
+      "found": "Pronašao/la sam životinju",
+      "foster": "Tražimo privremeni dom (samo skloništa)"
     },
     "photos": "Fotografije",
     "photosHint": "Prva fotografija je naslovna. Povucite za promjenu redoslijeda.",
@@ -328,12 +349,14 @@
     "titleHint": {
       "adoption": "Npr. ime ljubimca i ključna osobina.",
       "lost": "Ime ljubimca i gdje je nestao.",
-      "found": "Kratko opišite životinju i mjesto."
+      "found": "Kratko opišite životinju i mjesto.",
+      "foster": "Ime životinje i koliko dugo treba smještaj."
     },
     "titlePlaceholder": {
       "adoption": "Luna - umiljata ženka",
       "lost": "Nestao Rex, Trnje",
-      "found": "Pronađen crni mačak, Split"
+      "found": "Pronađen crni mačak, Split",
+      "foster": "Mici treba dom na 2 mjeseca"
     },
     "category": "Vrsta",
     "gender": "Spol",
@@ -350,12 +373,14 @@
     "descriptionHint": {
       "adoption": "Narav, navike, što voli, kakav dom joj odgovara.",
       "lost": "Izgled, posebne oznake, ogrlica, gdje i kada je viđen zadnji put.",
-      "found": "Izgled, stanje, gdje je pronađen i gdje je sada."
+      "found": "Izgled, stanje, gdje je pronađen i gdje je sada.",
+      "foster": "Koliko dugo, što sklonište pokriva (hrana, veterinar), kakav dom joj odgovara."
     },
     "descriptionPlaceholder": {
       "adoption": "Luna je razigrana i voli maženje…",
       "lost": "Rex ima crvenu ogrlicu i bijelu mrlju na prsima…",
-      "found": "Pronađen kod parka, mirna i dobro uhranjena…"
+      "found": "Pronađen kod parka, mirna i dobro uhranjena…",
+      "foster": "Mici se oporavlja od operacije i treba mirno mjesto oko 2 mjeseca. Hranu i veterinara pokrivamo mi…"
     },
     "health": "Zdravlje i narav",
     "temperament": "Narav",
@@ -373,7 +398,8 @@
     "locationHint": {
       "adoption": "Gdje se životinja nalazi. Na karti prikazujemo samo približno područje.",
       "lost": "Gdje je ljubimac nestao.",
-      "found": "Gdje je životinja pronađena."
+      "found": "Gdje je životinja pronađena.",
+      "foster": "Gdje se životinja nalazi. Na karti prikazujemo samo približno područje."
     },
     "contact": "Kontakt (neobavezno)",
     "contactHint": "Zainteresirani vam uvijek mogu pisati kroz Udomi me. Broj ili e-mail ovdje bit će javno vidljivi.",
@@ -382,7 +408,9 @@
     "urgent": "Hitno udomljavanje",
     "urgentHint": "Označite ako životinja mora što prije pronaći dom.",
     "publish": "Objavi ljubimca",
-    "save": "Spremi promjene"
+    "save": "Spremi promjene",
+    "saleWarning": "Tekst spominje cijenu ili prodaju. Prodaja životinja nije dopuštena, a ovakve objave prije objave pregledava administrator.",
+    "feeFreeOnly": "Privatni korisnici udomljuju besplatno. Naknadu mogu tražiti samo verificirana skloništa."
   },
   "location": {
     "country": "Država",
@@ -415,7 +443,24 @@
     "official": "Službeno",
     "officialThread": "Službena poruka",
     "officialHint": "Poruka od administratora stranice. Možete odgovoriti.",
-    "teamBadge": "Tim"
+    "teamBadge": "Tim",
+    "react": "Reagiraj",
+    "removeReaction": "Ukloni svoju reakciju",
+    "seen": "Viđeno",
+    "sent": "Poslano",
+    "photo": "Fotografija",
+    "addPhoto": "Dodaj fotografiju",
+    "removePhoto": "Ukloni fotografiju",
+    "photoInvalid": "Odaberite sliku manju od 15 MB.",
+    "photoFailed": "Fotografija se nije učitala. Pokušajte ponovno.",
+    "block": "Blokiraj",
+    "unblock": "Odblokiraj",
+    "blockTitle": "Blokirati korisnika {{name}}?",
+    "blockText": "Više vam neće moći pisati ni reagirati na poruke, niti vam se javiti oko drugih ljubimaca. Vi mu također nećete moći pisati. Neće dobiti obavijest o blokiranju. Ako vas uznemirava, prijavite ga i preko objave.",
+    "blockedToast": "Korisnik je blokiran",
+    "unblockedToast": "Korisnik je odblokiran",
+    "youBlocked": "Blokirali ste ovog korisnika.",
+    "cantReply": "Ne možete više pisati u ovaj razgovor."
   },
   "notifications": {
     "markAllRead": "Označi sve pročitano",
@@ -430,7 +475,14 @@
     "shelterRejected": "Zahtjev za verifikaciju {{name}} nije odobren",
     "shelterApplication": "Novi zahtjev za sklonište: {{name}}",
     "generic": "Nova obavijest",
-    "listingRemoved": "Administrator je obrisao vašu objavu \"{{title}}\""
+    "listingRemoved": "Administrator je obrisao vašu objavu \"{{title}}\"",
+    "listingPending": "{{name}} je objavio/la ljubimca \"{{title}}\" koji čeka odobrenje",
+    "listingApproved": "Ljubimac \"{{title}}\" je odobren i sada je javno vidljiv",
+    "listingRejected": "Ljubimac \"{{title}}\" nije odobren",
+    "adoptionFollowup": "Kako je {{title}} u novom domu? Javite nam uz fotografiju 🐾",
+    "adoptionStoryPrompt": "Prošla su dva tjedna otkad je {{title}} udomljen. Dodajte kratku priču za Sretne priče?",
+    "adopterUpdate": "{{name}} javlja kako je {{title}} 🐾",
+    "shelterDonationChanged": "{{name}} je promijenio IBAN za donacije"
   },
   "profile": {
     "viewPublic": "Pogledaj javni profil",
@@ -455,6 +507,7 @@
     "profileHint": "Drugi korisnici vide vaše ime i inicijal prezimena.",
     "changePhoto": "Promijeni fotografiju",
     "emailHint": "E-mail adresa nije javno vidljiva.",
+    "phoneHint": "Nije javno vidljiv. Automatski se upisuje kao kontakt kad objavljujete novi oglas.",
     "notifications": "Obavijesti",
     "emailNotifications": "Obavijesti e-poštom",
     "emailNotificationsHint": "Nove poruke, interes za vaše ljubimce i novi ljubimci iz spremljenih pretraga.",
@@ -473,7 +526,19 @@
     "deleteButton": "Obriši račun",
     "deleteConfirmTitle": "Trajno obrisati račun?",
     "deleteConfirmText": "Račun {{email}} i svi vaši ljubimci, fotografije i poruke bit će trajno obrisani. Za potvrdu upišite \"{{word}}\".",
-    "deleteWord": "obriši"
+    "deleteWord": "obriši",
+    "twoFactor": "Prijava u dva koraka",
+    "twoFactorHint": "Uz lozinku, pri prijavi traži i kod iz aplikacije za autentifikaciju (Google Authenticator, Authy, 1Password...).",
+    "twoFactorOnHint": "Uključeno. Prijava traži kod iz vaše aplikacije za autentifikaciju.",
+    "twoFactorSetup": "Postavi",
+    "twoFactorScan": "Skenirajte ovaj QR kod aplikacijom za autentifikaciju.",
+    "twoFactorManual": "Ne možete skenirati? Unesite ovaj ključ:",
+    "twoFactorConfirmLabel": "Kod iz aplikacije",
+    "twoFactorEnable": "Uključi",
+    "twoFactorEnabled": "Prijava u dva koraka je uključena. Ostali uređaji su odjavljeni.",
+    "twoFactorDisableLabel": "Za isključivanje unesite trenutni kod iz aplikacije",
+    "twoFactorDisable": "Isključi",
+    "twoFactorDisabled": "Prijava u dva koraka je isključena"
   },
   "shelter": {
     "title": "Sklonište ili udruga",
@@ -493,7 +558,13 @@
     "statusPending": "Zahtjev čeka pregled administratora.",
     "statusRejected": "Zahtjev nije odobren. Dopunite podatke i pošaljite ponovno.",
     "verified": "Verificirano sklonište",
-    "verifiedHint": "Administratori su provjerili ovu organizaciju."
+    "verifiedHint": "Administratori su provjerili ovu organizaciju.",
+    "donationsTitle": "Donacije",
+    "donationsHint": "Prikazuje se na javnom profilu skloništa. Promjenu IBAN-a provjerava naš tim.",
+    "iban": "IBAN za donacije",
+    "ibanInvalid": "Provjerite IBAN (npr. HR12 3456 7890 1234 5678 9).",
+    "donationUrl": "Poveznica za donacije",
+    "donationUrlHint": "Npr. PayPal, stranica za donacije na vašem webu."
   },
   "auth": {
     "loginTitle": "Dobrodošli natrag",
@@ -536,7 +607,12 @@
     "quote": "\"Dok ne zavoliš životinju, dio tvoje duše ostaje neprobuđen.\"",
     "quoteSub": "- Anatole France",
     "checkingLink": "Provjeravamo poveznicu...",
-    "resetFor": "Nova lozinka za račun {{email}}"
+    "resetFor": "Nova lozinka za račun {{email}}",
+    "mfaTitle": "Prijava u dva koraka",
+    "mfaSubtitle": "Unesite 6-znamenkasti kod iz aplikacije za autentifikaciju.",
+    "mfaCode": "Kod",
+    "mfaVerify": "Potvrdi",
+    "mfaBack": "Natrag na prijavu"
   },
   "verify": {
     "banner": "Potvrdite e-mail adresu ({{email}}) kako biste mogli dodavati ljubimce i slati poruke.",
@@ -646,7 +722,9 @@
       "active": "Aktivne",
       "paused": "Skrivene (vlasnik)",
       "adopted": "Udomljene",
-      "hidden": "Uklonjene (admin)"
+      "hidden": "Uklonjene (admin)",
+      "pending": "Čeka odobrenje",
+      "rejected": "Odbijeni"
     },
     "actionLog": {
       "ban_user": "je blokirao/la korisnika",
@@ -659,7 +737,9 @@
       "approve_shelter": "je odobrio/la sklonište",
       "reject_shelter": "je odbio/la sklonište",
       "message_user": "je poslao/la poruku korisniku",
-      "broadcast_message": "je poslao/la poruku korisnicima:"
+      "broadcast_message": "je poslao/la poruku korisnicima:",
+      "approve_listing": "je odobrio/la ljubimca",
+      "reject_listing": "je odbio/la ljubimca"
     },
     "tabMessages": "Poruke",
     "sendMessage": "Pošalji poruku",
@@ -693,7 +773,38 @@
       "all": "Svi osim blokiranih",
       "posters": "Objavili su barem jednog ljubimca",
       "shelters": "Samo odobrena skloništa"
-    }
+    },
+    "tabApprovals": "Odobrenja",
+    "statApprovals": "Čeka odobrenje",
+    "approveListing": "Odobri",
+    "rejectListing": "Odbij",
+    "rejectListingTitle": "Odbiti objavu?",
+    "rejectListingText": "Vlasnik ljubimca \"{{title}}\" dobit će obavijest i može objavu urediti i ponovno poslati.",
+    "rejectReasonPlaceholder": "Razlog za vlasnika (neobavezno), npr. \"Prodaja nije dopuštena.\"",
+    "reviewReason": {
+      "first_listing": "Prva objava",
+      "selling_words": "Moguća prodaja"
+    },
+    "rejectedNote": "Odbijeno. Razlog: {{reason}}",
+    "noApprovals": "Ništa ne čeka odobrenje",
+    "noApprovalsText": "Ovdje se pojavljuju prve objave novih korisnika i objave koje spominju cijenu ili prodaju.",
+    "details": "Detalji",
+    "createShelter": "Novo sklonište",
+    "createShelterHint": "Otvara verificirani profil skloništa bez lozinke. Sklonište dobiva poveznicu kojom samo postavlja lozinku i preuzima profil.",
+    "createShelterSubmit": "Otvori profil",
+    "shelterInvite": "Poveznica za lozinku",
+    "shelterInviteHint": "Sklonište još nije postavilo lozinku. Nova poveznica poništava sve prethodne.",
+    "shelterInviteHasPassword": "Sklonište već ima lozinku - poveznica služi za postavljanje nove. Nova poveznica poništava sve prethodne.",
+    "shelterInviteSubmit": "Napravi poveznicu",
+    "inviteSendEmail": "Pošalji poveznicu i e-mailom",
+    "inviteEmailed": "Poveznica je poslana e-mailom. Možete je i kopirati i poslati osobno (npr. preko Facebooka):",
+    "inviteNotEmailed": "E-mail nije poslan. Kopirajte poveznicu i pošaljite je skloništu:",
+    "inviteExpires": "Vrijedi do {{date}}, jednokratna.",
+    "donations": "Podaci za donacije",
+    "donationsSaved": "Podaci za donacije spremljeni",
+    "twoFactorRequired": "Najprije uključite prijavu u dva koraka",
+    "twoFactorRequiredHint": "Administracija može mijenjati i brisati tuđe podatke, pa traži prijavu u dva koraka na vašem računu.",
+    "twoFactorRequiredAction": "Idi na postavke"
   },
   "toast": {
     "saved": "Spremljeno",
@@ -702,7 +813,9 @@
     "listingDeleted": "Ljubimac je uklonjen",
     "listingActivated": "Ljubimac je ponovno vidljiv",
     "listingPaused": "Ljubimac je privremeno skriven",
-    "markedAdopted": "Čestitamo! 🎉"
+    "markedAdopted": "Čestitamo! 🎉",
+    "listingPending": "Spremljeno! Prvu objavu pregledava administrator, a javit ćemo vam čim bude vidljiva.",
+    "listingPendingAgain": "Spremljeno. Objava je poslana administratoru na pregled."
   },
   "validation": {
     "required": "Obavezno polje",
@@ -754,7 +867,24 @@
     "INVALID_VERIFICATION_LINK": "Poveznica za potvrdu je neispravna ili je već iskorištena.",
     "ACCOUNT_BANNED": "Ovaj račun je blokiran zbog kršenja pravila.",
     "EMAIL_NOT_CONFIGURED": "Slanje e-pošte trenutno nije dostupno.",
-    "RESET_LINK_EXPIRED": "Poveznica za novu lozinku je istekla (vrijedi 1 sat). Zatražite novu."
+    "RESET_LINK_EXPIRED": "Poveznica za novu lozinku je istekla (vrijedi 1 sat). Zatražite novu.",
+    "FEE_NOT_ALLOWED": "Privatni korisnici ne mogu tražiti naknadu za udomljavanje.",
+    "LISTING_LIMIT_REACHED": "Imate najviše 3 aktivna ljubimca za udomljavanje. Označite nekog kao udomljenog ili ga pauzirajte.",
+    "DAILY_LISTING_LIMIT": "Danas ste već objavili ljubimca. Novog možete dodati za 24 sata.",
+    "APPLICATION_REQUIRED": "Ispunite upitnik za udomljavanje.",
+    "PASSWORD_NOT_SET": "Lozinka još nije postavljena. Upotrijebite poveznicu koju ste dobili od nas ili zatražite novu preko \"Zaboravljena lozinka\".",
+    "IMPORT_NOT_CONFIGURED": "Uvoz nije uključen (nedostaje ANTHROPIC_API_KEY na poslužitelju).",
+    "IMPORT_FAILED": "Čitanje objave nije uspjelo. Pokušajte ponovno ili popunite ručno.",
+    "NOT_A_VERIFIED_SHELTER": "Odabrani račun nije verificirano sklonište.",
+    "FOSTER_SHELTERS_ONLY": "Privremeni smještaj mogu tražiti samo provjerena skloništa.",
+    "BLOCKED": "Ne možete pisati ovom korisniku.",
+    "CANNOT_BLOCK": "Službeni razgovor ne može se blokirati.",
+    "INVALID_IBAN": "IBAN nije ispravan.",
+    "NOT_A_CANDIDATE": "Ta osoba nije pisala o ovom ljubimcu.",
+    "INVALID_2FA_CODE": "Kod nije ispravan. Provjerite vrijeme na mobitelu i upišite najnoviji kod.",
+    "MFA_EXPIRED": "Korak prijave je istekao. Prijavite se ponovno.",
+    "ADMIN_2FA_REQUIRED": "Za administraciju uključite prijavu u dva koraka u postavkama.",
+    "TWO_FACTOR_ALREADY_ON": "Prijava u dva koraka je već uključena."
   },
   "errorPage": {
     "home": "Naslovnica",
@@ -810,11 +940,136 @@
     "privacy": "Privatnost",
     "terms": "Uvjeti korištenja",
     "rights": "Sva prava pridržana.",
-    "madeWith": "Napravljeno s 🐾 u Hrvatskoj"
+    "madeWith": "Napravljeno s 🐾 u Hrvatskoj",
+    "coffee": "Počasti nas kavom",
+    "coffeeHint": "Udomi me je besplatan. Ako želite pomoći da tako i ostane:",
+    "theme": "Tema",
+    "themeLight": "Svijetla",
+    "themeDark": "Tamna",
+    "themeSystem": "Kao na uređaju"
   },
   "legal": {
     "effective": "Vrijedi od {{date}}",
     "privacyTitle": "Izjava o privatnosti",
     "termsTitle": "Uvjeti korištenja"
+  },
+  "application": {
+    "title": "Upit za udomljavanje: {{title}}",
+    "description": "Nekoliko pitanja pomaže osobi {{name}} da odluči. Vaša e-mail adresa ostaje skrivena - razgovarate kroz Udomi me.",
+    "housing": "Stanujem u",
+    "housingType": {
+      "house": "Kući",
+      "flat": "Stanu"
+    },
+    "hasYard": "Imam dvorište ili vrt",
+    "renting": "Podstanar/ka sam",
+    "landlordOk": "Najmodavac dopušta ljubimce",
+    "hasChildren": "U kućanstvu ima djece",
+    "hoursAlone": "Koliko bi sati dnevno ljubimac bio sam?",
+    "hours_one": "{{count}} sat",
+    "hours_few": "{{count}} sata",
+    "hours_other": "{{count}} sati",
+    "otherPets": "Drugi ljubimci u kućanstvu",
+    "otherPetsPlaceholder": "npr. mačka, 5 godina",
+    "experience": "Iskustvo s ljubimcima",
+    "experiencePlaceholder": "npr. odrasla sam uz pse, imala sam mačku 12 godina",
+    "message": "Poruka",
+    "send": "Pošalji upit",
+    "cardTitle": "Upitnik za udomljavanje"
+  },
+  "safety": {
+    "navTitle": "Sigurno udomljavanje",
+    "title": "Sigurno udomljavanje",
+    "intro": "Nekoliko pravila koja štite i vas i životinju. Udomi me povezuje ljude, a odluku o udomljavanju donosite vi.",
+    "contractTitle": "Ugovor o udomljavanju",
+    "contractText": "Besplatan predložak za ispis. Potpišite ga pri predaji životinje, svatko zadržava svoj primjerak.",
+    "openContract": "Otvori ugovor",
+    "print": "Ispiši",
+    "readMore": "Savjeti za sigurno udomljavanje",
+    "contactHint": "Nikad ne plaćajte unaprijed i upoznajte ljubimca uživo."
+  },
+  "trust": {
+    "memberSince": "Član od {{date}}",
+    "google": "Prijava Google računom",
+    "emailVerified": "E-mail potvrđen",
+    "emailUnverified": "E-mail nije potvrđen",
+    "rehomed_one": "Udomljen {{count}} ljubimac",
+    "rehomed_few": "Udomljena {{count}} ljubimca",
+    "rehomed_other": "Udomljeno {{count}} ljubimaca",
+    "active_one": "{{count}} aktivan ljubimac",
+    "active_few": "{{count}} aktivna ljubimca",
+    "active_other": "{{count}} aktivnih ljubimaca",
+    "reports_one": "{{count}} potvrđena prijava",
+    "reports_few": "{{count}} potvrđene prijave",
+    "reports_other": "{{count}} potvrđenih prijava"
+  },
+  "adminImport": {
+    "title": "Admin: objava za sklonište",
+    "hint": "Objavite ljubimca u ime verificiranog skloništa. Zalijepite tekst objave s Facebooka, Instagrama ili weba i Claude će popuniti obrazac - provjerite sve prije objave. Ako prvo dodate fotografije (niže), Claude će ih također pogledati.",
+    "postAs": "Objavi kao",
+    "self": "Ja (moj račun)",
+    "searchShelter": "Traži sklonište…",
+    "sourceUrl": "Izvorna objava",
+    "postText": "Tekst objave",
+    "postTextHint": "Jedna životinja po objavi. Tražite dopuštenje skloništa prije preuzimanja njihovih objava i fotografija.",
+    "fill": "Popuni obrazac",
+    "filled": "Obrazac je popunjen. Provjerite podatke prije objave.",
+    "addPet": "Dodaj ljubimca za sklonište"
+  },
+  "foster": {
+    "title": "Privremeni smještaj",
+    "subtitle": "Skloništa traže ljude koji mogu na neko vrijeme primiti životinju dok ne pronađe trajni dom.",
+    "explainer": "Privremeni udomitelj pruža životinji dom na nekoliko tjedana ili mjeseci. Sklonište obično pokriva hranu i veterinara, a vi joj dajete toplinu i mir. Objave ovdje mogu stavljati samo provjerena skloništa.",
+    "post": "Zatraži privremeni dom"
+  },
+  "poster": {
+    "open": "Isprintaj plakat",
+    "print": "Ispiši",
+    "back": "Natrag na objavu",
+    "hint": "A4 plakat s QR kodom i listićima za otkinuti. U dijalogu za ispis odaberite A4 i uključite pozadinske boje.",
+    "heading": {
+      "lost": {
+        "male": "Nestao",
+        "female": "Nestala",
+        "unknown": "Nestao/la"
+      },
+      "found": {
+        "male": "Pronađen",
+        "female": "Pronađena",
+        "unknown": "Pronađen/a"
+      }
+    },
+    "when": {
+      "lost": "Nestao/la: {{details}}",
+      "found": "Pronađen/a: {{details}}"
+    },
+    "call": {
+      "lost": "Vidjeli ste ga/ju? Molimo nazovite:",
+      "found": "Je li ovo vaš ljubimac? Javite se:"
+    },
+    "noPhone": "Pošaljite poruku preko stranice Udomi me (skenirajte QR kod).",
+    "scan": "Više fotografija i poruka vlasniku:"
+  },
+  "donate": {
+    "title": "Podržite: {{name}}",
+    "hint": "Donacije idu izravno skloništu. Udomi me ne posreduje i ne zadržava ništa.",
+    "recipient": "Primatelj",
+    "copy": "Kopiraj IBAN",
+    "copied": "Kopirano",
+    "copyFailed": "Kopiranje nije uspjelo. Označite IBAN i kopirajte ručno.",
+    "online": "Doniraj online",
+    "support": "Podržite sklonište"
+  },
+  "followup": {
+    "title": "Kako je {{name}}?",
+    "hint": "Napišite par riječi i dodajte fotografiju. Prikazat će se na objavi i među sretnim pričama, a bivši vlasnik dobit će obavijest.",
+    "text": "Kako se snalazi?",
+    "placeholder": "Već spava na kauču i obožava šetnje…",
+    "addPhoto": "Dodaj fotografiju",
+    "send": "Objavi",
+    "thanks": "Hvala! Vaša priča je objavljena 🐾",
+    "thanksText": "Hvala što ste javili kako je! Vaša priča prikazuje se na objavi i među sretnim pričama.",
+    "edit": "Uredi",
+    "fromFamily": "Javlja se nova obitelj"
   }
 }

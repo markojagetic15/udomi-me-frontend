@@ -3,8 +3,14 @@ import {
   BadgeCheck,
   BadgeX,
   Bell,
+  CircleCheck,
+  CircleX,
   EyeOff,
+  HandCoins,
   Heart,
+  HeartHandshake,
+  PawPrint,
+  Hourglass,
   MessageCircle,
   Search,
   ShieldQuestion,
@@ -74,6 +80,59 @@ export const notificationView = (n: AppNotification, t: TFunction) => {
         icon: <ShieldQuestion />,
         text: t('notifications.shelterApplication', { name: d.shelter_name }),
         href: '/admin?tab=shelters',
+      };
+    case 'listing_pending':
+      return {
+        icon: <Hourglass />,
+        text: t('notifications.listingPending', {
+          title: d.listing_title,
+          name: d.from_name,
+        }),
+        href: '/admin?tab=approvals',
+      };
+    case 'listing_approved':
+      return {
+        icon: <CircleCheck />,
+        text: t('notifications.listingApproved', { title: d.listing_title }),
+        href: `/animal/${d.listing_id}`,
+      };
+    case 'listing_rejected':
+      return {
+        icon: <CircleX />,
+        text: t('notifications.listingRejected', { title: d.listing_title }),
+        detail: (d.reason as string) ?? undefined,
+        href: `/animal/${d.listing_id}`,
+      };
+    case 'adoption_followup':
+      return {
+        icon: <PawPrint />,
+        text: t('notifications.adoptionFollowup', { title: d.listing_title }),
+        href: `/animal/${d.listing_id}#update`,
+      };
+    case 'adoption_story_prompt':
+      return {
+        icon: <PawPrint />,
+        text: t('notifications.adoptionStoryPrompt', {
+          title: d.listing_title,
+        }),
+        href: `/animal/${d.listing_id}`,
+      };
+    case 'adopter_update':
+      return {
+        icon: <HeartHandshake />,
+        text: t('notifications.adopterUpdate', {
+          title: d.listing_title,
+          name: d.from_name,
+        }),
+        href: `/animal/${d.listing_id}`,
+      };
+    case 'shelter_donation_changed':
+      return {
+        icon: <HandCoins />,
+        text: t('notifications.shelterDonationChanged', {
+          name: d.shelter_name,
+        }),
+        href: `/users/${d.user_id}#doniraj`,
       };
     default:
       return {

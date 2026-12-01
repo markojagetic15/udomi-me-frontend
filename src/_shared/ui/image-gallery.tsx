@@ -72,7 +72,7 @@ const NavButton = ({
       }}
       aria-label={dir === 'prev' ? t('common.previous') : t('common.next')}
       className={cn(
-        'absolute top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-foreground shadow-md backdrop-blur transition hover:scale-105 hover:bg-white',
+        'absolute top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 dark:bg-card/90 text-foreground shadow-md backdrop-blur transition hover:scale-105 hover:bg-white dark:hover:bg-card',
         dir === 'prev' ? 'left-3' : 'right-3',
         className
       )}

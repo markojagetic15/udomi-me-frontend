@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useGlobalContext } from '_app';
 import {
   useGetListing,
@@ -18,6 +18,16 @@ export const useListingDetail = () => {
   const [reportOpen, setReportOpen] = useState(false);
   const [phoneShown, setPhoneShown] = useState(false);
   const [point, setPoint] = useState<{ lat: number; lng: number } | null>(null);
+
+  // The follow-up notification links to #update (the adopter's form).
+  const { hash } = useLocation();
+  const loaded = !!listing;
+  useEffect(() => {
+    if (loaded && hash === '#update')
+      document
+        .getElementById('update')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [loaded, hash]);
 
   // Older listings may lack coordinates — geocode the address once.
   useEffect(() => {
@@ -44,7 +54,13 @@ export const useListingDetail = () => {
     .filter((l) => l.id !== listing?.id)
     .slice(0, 4);
 
-  const isOwner = !!user && !!listing && listing.user?.id === user.id;
+  // Admins manage shelter listings as if they owned them (they may have
+  // posted them on the shelter's behalf).
+  const isOwner =
+    !!user &&
+    !!listing &&
+    (listing.user?.id === user.id ||
+      (isAdmin && listing.user?.account_type === 'shelter'));
   const isInterested =
     !!listing && !!user?.interested_listings?.some((l) => l.id === listing.id);
 

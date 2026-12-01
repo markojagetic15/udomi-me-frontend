@@ -196,6 +196,23 @@ export const useAdminDeleteListing = (onSuccess?: () => void) => {
   );
 };
 
+// Approval queue: approve, or reject with an optional note for the owner.
+export const useReviewListing = (onSuccess?: () => void) => {
+  const { axios } = useAxios();
+  return useAdminAction(
+    ({
+      id,
+      approve,
+      reason,
+    }: {
+      id: string;
+      approve: boolean;
+      reason?: string;
+    }) => axios.post(`/admin/listings/${id}/review`, { approve, reason }),
+    onSuccess
+  );
+};
+
 export const useReviewShelter = () => {
   const { axios } = useAxios();
   return useAdminAction(({ id, approve }: { id: string; approve: boolean }) =>
@@ -203,13 +220,139 @@ export const useReviewShelter = () => {
   );
 };
 
-// Direct message to one user from the Udomi me team; resolves to the thread id.
-export const useAdminMessageUser = (onSent?: (conversationId: string) => void) => {
+export type ShelterInvite = {
+  invite_url: string;
+  expires_at: string;
+  emailed: boolean;
+};
+
+export type CreateShelterInput = {
+  email: string;
+  shelter_name: string;
+  shelter_city: string;
+  shelter_description?: string;
+  shelter_website?: string;
+  shelter_phone?: string;
+  language: 'hr' | 'en';
+  send_email: boolean;
+};
+
+// Team-created shelter account; resolves to its set-password link.
+export const useCreateShelter = (
+  onCreated: (invite: ShelterInvite) => void
+) => {
   const { axios } = useAxios();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const mutation = useMutation({
-    mutationFn: ({ id, body }: { id: string; body: string }): Promise<{ conversation_id: string }> =>
+    mutationFn: (dto: CreateShelterInput): Promise<ShelterInvite> =>
+      axios.post('/admin/shelters', dto),
+    onSuccess: (invite) => {
+      queryClient.invalidateQueries({ queryKey: ['admin'] });
+      onCreated(invite);
+    },
+    onError: (e) => toast.error(errorMessage(e, t)),
+  });
+  return { createShelter: mutation.mutate, isPending: mutation.isPending };
+};
+
+// New set-password link for an existing shelter (older links stop working).
+export const useShelterInvite = (onIssued: (invite: ShelterInvite) => void) => {
+  const { axios } = useAxios();
+  const { t } = useTranslation();
+  const mutation = useMutation({
+    mutationFn: ({
+      id,
+      send_email,
+    }: {
+      id: string;
+      send_email: boolean;
+    }): Promise<ShelterInvite> =>
+      axios.post(`/admin/shelters/${id}/invite`, { send_email }),
+    onSuccess: onIssued,
+    onError: (e) => toast.error(errorMessage(e, t)),
+  });
+  return { issueInvite: mutation.mutate, isPending: mutation.isPending };
+};
+
+// A shelter's donation details (empty clears; IBAN checked server-side).
+export const useSetShelterDonations = (onDone: () => void) => {
+  const { axios } = useAxios();
+  const { t } = useTranslation();
+  const queryClient = useQueryClient();
+  const mutation = useMutation({
+    mutationFn: ({
+      id,
+      ...dto
+    }: {
+      id: string;
+      shelter_iban?: string;
+      shelter_donation_url?: string;
+    }) => axios.put(`/admin/shelters/${id}/donations`, dto),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['admin'] });
+      toast.success(t('admin.donationsSaved'));
+      onDone();
+    },
+    onError: (e) => toast.error(errorMessage(e, t)),
+  });
+  return { saveDonations: mutation.mutate, isPending: mutation.isPending };
+};
+
+// Fields Claude read from a shelter's pasted post (backend ListingImportService).
+export type ImportedListing = {
+  listing_type: 'adoption' | 'lost' | 'found' | 'foster';
+  title: string;
+  description: string;
+  category: string;
+  gender: 'male' | 'female' | 'unknown';
+  date_of_birth: string;
+  breed: string;
+  weight_kg: number;
+  is_vaccinated: boolean;
+  is_sterilized: boolean;
+  is_microchipped: boolean;
+  good_with_kids: boolean;
+  good_with_dogs: boolean;
+  good_with_cats: boolean;
+  is_urgent: boolean;
+  medical_notes: string;
+  city: string;
+  phone_number: string;
+  email: string;
+};
+
+export const useImportListing = (
+  onParsed: (fields: ImportedListing) => void
+) => {
+  const { axios } = useAxios();
+  const { t } = useTranslation();
+  const mutation = useMutation({
+    mutationFn: (dto: {
+      text: string;
+      image_urls: string[];
+    }): Promise<ImportedListing> => axios.post('/admin/import/listing', dto),
+    onSuccess: onParsed,
+    onError: (e) => toast.error(errorMessage(e, t)),
+  });
+  return { importListing: mutation.mutate, isPending: mutation.isPending };
+};
+
+// Direct message to one user from the Udomi me team; resolves to the thread id.
+export const useAdminMessageUser = (
+  onSent?: (conversationId: string) => void
+) => {
+  const { axios } = useAxios();
+  const { t } = useTranslation();
+  const queryClient = useQueryClient();
+  const mutation = useMutation({
+    mutationFn: ({
+      id,
+      body,
+    }: {
+      id: string;
+      body: string;
+    }): Promise<{ conversation_id: string }> =>
       axios.post(`/admin/users/${id}/message`, { body }),
     onSuccess: ({ conversation_id }) => {
       queryClient.invalidateQueries({ queryKey: ['conversations'] });
@@ -228,7 +371,8 @@ export const useBroadcastCount = (audience: BroadcastAudience) => {
   const { axios } = useAxios();
   const getCount = useQuery({
     queryKey: ['admin', 'broadcast-count', audience],
-    queryFn: async (): Promise<{ count: number }> => axios.get(`/admin/broadcast/count?audience=${audience}`),
+    queryFn: async (): Promise<{ count: number }> =>
+      axios.get(`/admin/broadcast/count?audience=${audience}`),
   });
   return { recipients: getCount.data?.count, isLoading: getCount.isLoading };
 };
@@ -238,8 +382,10 @@ export const useBroadcast = (onSent?: (sent: number) => void) => {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const mutation = useMutation({
-    mutationFn: (dto: { audience: BroadcastAudience; body: string }): Promise<{ sent: number }> =>
-      axios.post('/admin/broadcast', dto),
+    mutationFn: (dto: {
+      audience: BroadcastAudience;
+      body: string;
+    }): Promise<{ sent: number }> => axios.post('/admin/broadcast', dto),
     onSuccess: ({ sent }) => {
       queryClient.invalidateQueries({ queryKey: ['admin'] });
       queryClient.invalidateQueries({ queryKey: ['conversations'] });

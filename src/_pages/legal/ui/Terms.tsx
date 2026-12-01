@@ -31,9 +31,13 @@ const Hr = () => (
         </li>
         <li>
           Zabranjena je prodaja životinja radi zarade, uzgoj za prodaju i
-          trgovina zaštićenim vrstama. Dopuštena je razumna naknada za
-          udomljavanje koja pokriva troškove (cijepljenje, sterilizacija,
-          čipiranje).
+          trgovina zaštićenim vrstama. Privatni korisnici udomljuju besplatno;
+          samo verificirana skloništa i udruge mogu tražiti razumnu naknadu koja
+          pokriva troškove (cijepljenje, sterilizacija, čipiranje).
+        </li>
+        <li>
+          Privatni korisnici mogu imati najviše 3 aktivna ljubimca za
+          udomljavanje i objaviti najviše jednog novog dnevno.
         </li>
         <li>
           Morate poštovati Zakon o zaštiti životinja i ostale propise - npr. psi
@@ -48,9 +52,11 @@ const Hr = () => (
     <section>
       <h2>4. Moderiranje</h2>
       <p>
-        Svaki korisnik može prijaviti oglas. Zadržavamo pravo bez najave
-        ukloniti oglas ili blokirati račun koji krši ova pravila ili ugrožava
-        dobrobit životinja. O uklanjanju vašeg oglasa obavijestit ćemo vas.
+        Prvu objavu ljubimca za udomljavanje, kao i objave koje izgledaju kao
+        prodaja, pregledava administrator prije nego postanu javne. Svaki
+        korisnik može prijaviti oglas. Zadržavamo pravo bez najave ukloniti
+        oglas ili blokirati račun koji krši ova pravila ili ugrožava dobrobit
+        životinja. O uklanjanju vašeg oglasa obavijestit ćemo vas.
       </p>
     </section>
     <section>
@@ -119,8 +125,13 @@ const En = () => (
         </li>
         <li>
           Selling animals for profit, breeding for sale and trading protected
-          species are not allowed. A reasonable adoption fee covering costs
-          (vaccination, sterilisation, microchip) is fine.
+          species are not allowed. Private users rehome for free; only verified
+          shelters and associations may ask a reasonable fee covering costs
+          (vaccination, sterilisation, microchip).
+        </li>
+        <li>
+          Private users can have at most 3 active pets for adoption and post at
+          most one new pet per day.
         </li>
         <li>
           You must follow the Croatian Animal Protection Act and other laws -
@@ -134,9 +145,11 @@ const En = () => (
     <section>
       <h2>4. Moderation</h2>
       <p>
-        Anyone can report a listing. We may remove a listing or block an account
-        that breaks these rules or endangers animal welfare, without notice.
-        We'll let you know if we remove your listing.
+        Your first pet for adoption, and posts that look like a sale, are
+        reviewed by an administrator before they go public. Anyone can report a
+        listing. We may remove a listing or block an account that breaks these
+        rules or endangers animal welfare, without notice. We'll let you know if
+        we remove your listing.
       </p>
     </section>
     <section>

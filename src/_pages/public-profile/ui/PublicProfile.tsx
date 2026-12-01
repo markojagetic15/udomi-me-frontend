@@ -6,6 +6,7 @@ import {
   isVerifiedShelter,
   publicName,
   ShelterBadge,
+  ShelterDonations,
   UserAvatar,
 } from '_entities/user';
 import {
@@ -31,7 +32,7 @@ export const PublicProfile = () => {
   return (
     <div className='container py-8 sm:py-10'>
       <Card className='relative overflow-hidden'>
-        <div className='bg-paws h-28 bg-gradient-to-r from-sage-200 to-sage-100 sm:h-36' />
+        <div className='bg-paws h-28 bg-gradient-to-r from-sage-200 dark:from-sage-900 to-sage-100 dark:to-sage-800/60 sm:h-36' />
         <div className='flex flex-col gap-5 p-5 pt-0 sm:flex-row sm:items-end sm:p-8 sm:pt-0'>
           <UserAvatar
             name={name}
@@ -114,6 +115,11 @@ export const PublicProfile = () => {
             </div>
           )}
       </Card>
+      {shelter && (
+        <div className='mt-5'>
+          <ShelterDonations user={user} name={name} />
+        </div>
+      )}
 
       <h2 className='mb-5 mt-10 text-2xl font-extrabold'>
         {t('profile.listingsOf', { name: user.first_name })}

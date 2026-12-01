@@ -11,11 +11,56 @@ import { useLoginPage } from '../hooks';
 
 export const Login = () => {
   const { t } = useTranslation();
-  const { form, serverError, isPending, onSubmit, next } = useLoginPage();
+  const { form, serverError, isPending, onSubmit, next, mfa } = useLoginPage();
   const {
     register,
     formState: { errors },
   } = form;
+  if (mfa.active)
+    return (
+      <AuthLayout title={t('auth.mfaTitle')} subtitle={t('auth.mfaSubtitle')}>
+        <form
+          onSubmit={mfa.onSubmit}
+          className='flex flex-col gap-4'
+          noValidate
+        >
+          <FormField label={t('auth.mfaCode')}>
+            <Input
+              value={mfa.code}
+              onChange={(e) => mfa.setCode(e.target.value)}
+              inputMode='numeric'
+              autoComplete='one-time-code'
+              placeholder='123456'
+              className='text-center font-mono text-lg tracking-[0.4em]'
+              autoFocus
+            />
+          </FormField>
+          {serverError && (
+            <p
+              role='alert'
+              className='rounded-lg bg-destructive/10 p-3 text-sm font-medium text-destructive'
+            >
+              {serverError}
+            </p>
+          )}
+          <Button
+            type='submit'
+            size='lg'
+            loading={mfa.isPending}
+            disabled={mfa.code.length !== 6}
+          >
+            {t('auth.mfaVerify')}
+          </Button>
+          <button
+            type='button'
+            onClick={mfa.restart}
+            className='text-center text-sm font-medium text-primary hover:underline'
+          >
+            {t('auth.mfaBack')}
+          </button>
+        </form>
+      </AuthLayout>
+    );
   return (
     <AuthLayout title={t('auth.loginTitle')} subtitle={t('auth.loginSubtitle')}>
       <div className='flex flex-col gap-5'>

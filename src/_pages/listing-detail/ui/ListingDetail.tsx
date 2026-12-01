@@ -7,13 +7,16 @@ import {
   Check,
   Clock,
   EyeOff,
+  Hourglass,
   Flag,
+  HandCoins,
   HandHeart,
   Mail,
   MapPin,
   PartyPopper,
   Pause,
   Phone,
+  Printer,
   Ruler,
   Stethoscope,
   Users,
@@ -21,17 +24,22 @@ import {
 import { useSetListingHidden } from '_entities/admin';
 import {
   categoryEmoji,
+  doneKind,
   FavoriteButton,
+  isPetProfile,
   Listing,
   ListingGrid,
 } from '_entities/listing';
 import {
+  hasDonations,
   isVerifiedShelter,
   publicName,
   ShelterBadge,
   UserAvatar,
 } from '_entities/user';
 import {
+  AdopterUpdateForm,
+  AdopterUpdateView,
   ContactOwnerButton,
   OwnerActions,
   ReportDialog,
@@ -81,6 +89,24 @@ const Trait = ({ ok, label }: { ok: boolean | null; label: string }) =>
 
 const StatusBanner = ({ listing }: { listing: Listing }) => {
   const { t } = useTranslation();
+  if (listing.review_status === 'pending')
+    return (
+      <div className='flex items-center gap-3 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/40 p-4 text-sm text-amber-900 dark:text-amber-200'>
+        <Hourglass className='h-5 w-5 shrink-0' /> {t('detail.pendingBanner')}
+      </div>
+    );
+  if (listing.review_status === 'rejected')
+    return (
+      <div className='flex items-start gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive'>
+        <EyeOff className='h-5 w-5 shrink-0' />
+        <div>
+          <p>{t('detail.rejectedBanner')}</p>
+          {listing.rejection_reason && (
+            <p className='mt-1 font-semibold'>{listing.rejection_reason}</p>
+          )}
+        </div>
+      </div>
+    );
   if (listing.is_hidden)
     return (
       <div className='flex items-center gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive'>
@@ -89,11 +115,9 @@ const StatusBanner = ({ listing }: { listing: Listing }) => {
     );
   if (listing.is_adopted)
     return (
-      <div className='flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800'>
+      <div className='flex items-center gap-3 rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-950/40 p-4 text-sm text-emerald-800 dark:text-emerald-300'>
         <PartyPopper className='h-5 w-5 shrink-0' />
-        {listing.listing_type === 'adoption'
-          ? t('detail.adoptedBanner')
-          : t('detail.reunitedBanner')}
+        {t(`detail.${doneKind(listing.listing_type)}Banner`)}
       </div>
     );
   if (listing.is_active === false)
@@ -113,12 +137,16 @@ export const ListingDetail = () => {
   if (d.isLoading) return <PageLoader />;
   if (d.isError || !d.listing) return <ErrorPage code={404} />;
   const l = d.listing;
-  const isAdoption = l.listing_type === 'adoption';
+  const isAdoption = isPetProfile(l.listing_type);
   const owner = l.user;
   const ownerName = publicName(owner);
   const age = formatAge(l.date_of_birth, t);
   const price = formatPrice(l.adoption_fee, t);
-  const closed = l.is_adopted || l.is_active === false || l.is_hidden;
+  const closed =
+    l.is_adopted ||
+    l.is_active === false ||
+    l.is_hidden ||
+    l.review_status !== 'approved';
 
   const healthTraits = [
     [l.is_vaccinated, t('traits.vaccinated')],
@@ -251,7 +279,7 @@ export const ListingDetail = () => {
             )}
 
             {l.medical_notes && (
-              <div className='mt-6 flex gap-3 rounded-lg bg-sage-50 p-4 text-sm'>
+              <div className='mt-6 flex gap-3 rounded-lg bg-sage-50 dark:bg-sage-900/30 p-4 text-sm'>
                 <Stethoscope className='h-5 w-5 shrink-0 text-primary' />
                 <div>
                   <p className='font-semibold'>{t('detail.medicalNotes')}</p>
@@ -263,12 +291,17 @@ export const ListingDetail = () => {
             )}
 
             {l.is_adopted && l.adoption_story && (
-              <div className='mt-6 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900'>
+              <div className='mt-6 rounded-lg border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-950/40 p-4 text-sm text-emerald-900 dark:text-emerald-200'>
                 <p className='mb-1 font-semibold'>{t('detail.story')}</p>
                 <p className='whitespace-pre-line'>{l.adoption_story}</p>
               </div>
             )}
+            {l.is_adopted && <AdopterUpdateView listing={l} />}
           </Card>
+
+          {l.is_adopted && l.viewer_is_adopter && (
+            <AdopterUpdateForm listing={l} />
+          )}
 
           {d.point && (
             <Card className='p-5 sm:p-6'>
@@ -344,6 +377,13 @@ export const ListingDetail = () => {
               )
             )}
             {closed && !d.isOwner && <ShareButtons title={l.title} />}
+            {!isAdoption && !closed && (
+              <Button variant='outline' className='w-full' asChild>
+                <Link to={`/animal/${l.id}/poster`}>
+                  <Printer /> {t('poster.open')}
+                </Link>
+              </Button>
+            )}
 
             {(l.phone_number || l.email) && !closed && !d.isOwner && (
               <>
@@ -407,12 +447,27 @@ export const ListingDetail = () => {
                   {owner.shelter_description}
                 </p>
               )}
+              {isVerifiedShelter(owner) && hasDonations(owner) && (
+                <Button variant='outline' size='sm' className='mt-3' asChild>
+                  <Link to={`/users/${owner.id}#doniraj`}>
+                    <HandCoins /> {t('donate.support')}
+                  </Link>
+                </Button>
+              )}
             </Card>
           )}
 
-          <div className='flex items-start gap-2 rounded-xl bg-sage-50 p-4 text-xs text-muted-foreground'>
+          <div className='flex items-start gap-2 rounded-xl bg-sage-50 dark:bg-sage-900/30 p-4 text-xs text-muted-foreground'>
             <AlertTriangle className='h-4 w-4 shrink-0 text-sage-600' />
-            <p>{t('detail.safetyTip')}</p>
+            <p>
+              {t('detail.safetyTip')}{' '}
+              <Link
+                to='/safe-adoption'
+                className='font-medium text-primary underline-offset-4 hover:underline'
+              >
+                {t('safety.readMore')}
+              </Link>
+            </p>
           </div>
 
           {!d.isOwner && d.isLoggedIn && (
@@ -459,10 +514,13 @@ export const ListingDetail = () => {
 
 const TitleBlock = ({ listing: l }: { listing: Listing }) => {
   const { t } = useTranslation();
-  const isAdoption = l.listing_type === 'adoption';
+  const isAdoption = isPetProfile(l.listing_type);
   return (
     <div className='flex flex-col gap-3'>
       <div className='flex flex-wrap gap-1.5'>
+        {l.listing_type === 'foster' && (
+          <Badge variant='secondary'>{t('listingType.foster')}</Badge>
+        )}
         {!isAdoption && (
           <Badge variant={l.listing_type === 'lost' ? 'urgent' : 'default'}>
             {t(`listingType.${l.listing_type}`)}

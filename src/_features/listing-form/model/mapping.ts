@@ -4,6 +4,7 @@ import {
   Gender,
   Listing,
   ListingInput,
+  isPetProfile,
   ListingType,
 } from '_entities/listing';
 import { ListingFormValues } from './schema';
@@ -18,7 +19,7 @@ export const emptyListingForm = (
   category: '',
   gender: '',
   date_of_birth: null,
-  event_date: type === 'adoption' ? null : new Date(),
+  event_date: isPetProfile(type) ? null : new Date(),
   size: '',
   breed: '',
   is_vaccinated: false,
@@ -77,7 +78,7 @@ const isoDay = (d: Date | null) =>
   d ? dayjs(d).startOf('day').toISOString() : undefined;
 
 export const formToInput = (v: ListingFormValues): ListingInput => {
-  const isAdoption = v.listing_type === 'adoption';
+  const isAdoption = isPetProfile(v.listing_type);
   return {
     listing_type: v.listing_type,
     title: v.title.trim(),
@@ -98,7 +99,7 @@ export const formToInput = (v: ListingFormValues): ListingInput => {
     is_urgent: isAdoption ? v.is_urgent : false,
     medical_notes: v.medical_notes.trim() || undefined,
     adoption_fee:
-      !isAdoption || v.fee_mode === 'unspecified'
+      v.listing_type !== 'adoption' || v.fee_mode === 'unspecified'
         ? null
         : v.fee_mode === 'free'
           ? 0

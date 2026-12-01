@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { MailWarning } from 'lucide-react';
 import { useGlobalContext } from '_app';
 import { useResendVerification } from '_entities/user';
-import { ListingForm } from '_features/listing-form';
+import { AdminImportPanel, ListingForm } from '_features/listing-form';
 import { Button, Card, PageHeader } from '_shared';
 import { useCreateListingPage } from '../hooks';
 
@@ -14,8 +14,16 @@ export const CreateListing = () => {
     isPending: resending,
     isSuccess,
   } = useResendVerification();
-  const { form, submit, listingType, isPending, cancel } =
-    useCreateListingPage();
+  const {
+    form,
+    submit,
+    listingType,
+    isPending,
+    isAdmin,
+    poster,
+    setPoster,
+    cancel,
+  } = useCreateListingPage();
 
   return (
     <div className='container max-w-3xl py-8 sm:py-10'>
@@ -39,13 +47,22 @@ export const CreateListing = () => {
           </Button>
         </Card>
       ) : (
-        <ListingForm
-          form={form}
-          submit={submit}
-          mode='create'
-          isPending={isPending}
-          onCancel={cancel}
-        />
+        <>
+          {isAdmin && (
+            <AdminImportPanel
+              form={form}
+              poster={poster}
+              onPosterChange={setPoster}
+            />
+          )}
+          <ListingForm
+            form={form}
+            submit={submit}
+            mode='create'
+            isPending={isPending}
+            onCancel={cancel}
+          />
+        </>
       )}
     </div>
   );

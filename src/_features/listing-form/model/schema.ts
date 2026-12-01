@@ -1,6 +1,12 @@
 import * as yup from 'yup';
 import type { TFunction } from 'i18next';
-import { Category, Gender, Image, ListingType } from '_entities/listing';
+import {
+  Category,
+  Gender,
+  Image,
+  isPetProfile,
+  ListingType,
+} from '_entities/listing';
 import type { LocationValue } from '_shared';
 
 export type FeeMode = 'unspecified' | 'free' | 'fee';
@@ -41,7 +47,7 @@ export const listingSchema = (t: TFunction) =>
   yup.object({
     listing_type: yup
       .mixed<ListingType>()
-      .oneOf(['adoption', 'lost', 'found'])
+      .oneOf(['adoption', 'lost', 'found', 'foster'])
       .required(),
     title: yup
       .string()
@@ -67,7 +73,7 @@ export const listingSchema = (t: TFunction) =>
       .nullable()
       .max(today(), t('validation.dateFuture'))
       .when('listing_type', {
-        is: 'adoption',
+        is: isPetProfile,
         then: (s) => s.required(t('validation.dateOfBirthRequired')),
       }),
     event_date: yup
@@ -75,7 +81,7 @@ export const listingSchema = (t: TFunction) =>
       .nullable()
       .max(today(), t('validation.dateFuture'))
       .when('listing_type', {
-        is: (v: string) => v !== 'adoption',
+        is: (v: ListingType) => !isPetProfile(v),
         then: (s) => s.required(t('validation.eventDateRequired')),
       }),
     size: yup
@@ -107,11 +113,9 @@ export const listingSchema = (t: TFunction) =>
         city: yup.string().trim().required(t('validation.cityRequired')),
       })
       .required(),
-    phone_number: yup
-      .string()
-      .matches(/^[0-9 ()+\-/]{6,30}$/, {
-        message: t('validation.phoneInvalid'),
-        excludeEmptyString: true,
-      }),
+    phone_number: yup.string().matches(/^[0-9 ()+\-/]{6,30}$/, {
+      message: t('validation.phoneInvalid'),
+      excludeEmptyString: true,
+    }),
     email: yup.string().email(t('validation.emailInvalid')),
   });

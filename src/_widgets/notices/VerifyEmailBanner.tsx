@@ -11,7 +11,7 @@ export const VerifyEmailBanner = () => {
   // Only nag once verification can actually be completed (email configured).
   if (!user || user.is_verified || !user.verification_required) return null;
   return (
-    <div className='border-b bg-terracotta-50 text-terracotta-700'>
+    <div className='border-b bg-terracotta-50 dark:bg-terracotta-700/15 text-terracotta-700 dark:text-terracotta-500'>
       <div className='container flex flex-col gap-2 py-2.5 text-sm sm:flex-row sm:items-center sm:justify-between'>
         <p className='flex items-center gap-2'>
           <MailWarning className='h-4 w-4 shrink-0' />

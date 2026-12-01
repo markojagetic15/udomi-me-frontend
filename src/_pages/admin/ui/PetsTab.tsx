@@ -47,7 +47,7 @@ export const PetsTab = ({
           </SelectTrigger>
           <SelectContent>
             <SelectItem value='all'>{t('admin.allTypes')}</SelectItem>
-            {(['adoption', 'lost', 'found'] as const).map((x) => (
+            {(['adoption', 'foster', 'lost', 'found'] as const).map((x) => (
               <SelectItem key={x} value={x}>
                 {t(`listingType.${x}`)}
               </SelectItem>

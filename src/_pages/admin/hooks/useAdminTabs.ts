@@ -69,6 +69,19 @@ export const usePetsTab = () => {
   };
 };
 
+export const useApprovalsTab = () => {
+  const [page, setPage] = useState(1);
+  const { getListings } = useAdminListings('', 'pending', 'all', page);
+  return {
+    page,
+    setPage,
+    listings: getListings.data?.listings ?? [],
+    total: getListings.data?.meta.total ?? 0,
+    totalPages: getListings.data?.meta.totalPages ?? 0,
+    isLoading: getListings.isLoading,
+  };
+};
+
 export const useReportsTab = () => {
   const [status, setStatus] = useState<'open' | 'resolved' | 'dismissed'>(
     'open'

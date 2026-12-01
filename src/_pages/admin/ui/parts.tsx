@@ -1,11 +1,12 @@
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Trash2 } from 'lucide-react';
+import { Check, Trash2, X } from 'lucide-react';
 import {
   AdminListing,
   AdminUser,
   useAdminDeleteListing,
   useAdminDeleteUser,
+  useReviewListing,
 } from '_entities/admin';
 import {
   AlertDialog,
@@ -19,6 +20,7 @@ import {
   Button,
   cn,
   Input,
+  Textarea,
 } from '_shared';
 
 export const FilterChips = <T extends string>({
@@ -74,13 +76,17 @@ export const UserBadges = ({ u }: { u: AdminUser }) => {
 
 type ListingLike = Pick<
   AdminListing,
-  'is_hidden' | 'is_adopted' | 'is_active' | 'listing_type'
+  'is_hidden' | 'is_adopted' | 'is_active' | 'listing_type' | 'review_status'
 >;
 
 export const ListingStatusBadge = ({ l }: { l: ListingLike }) => {
   const { t } = useTranslation();
   if (l.is_hidden)
     return <Badge variant='destructive'>{t('listing.hiddenByAdmin')}</Badge>;
+  if (l.review_status === 'pending')
+    return <Badge variant='urgent'>{t('listing.pendingReview')}</Badge>;
+  if (l.review_status === 'rejected')
+    return <Badge variant='destructive'>{t('listing.rejected')}</Badge>;
   if (l.is_adopted)
     return (
       <Badge variant='success'>
@@ -188,5 +194,80 @@ export const DeleteListingDialog = ({
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
+  );
+};
+
+// Approve / reject a post in the approval queue. Rejecting asks for an
+// optional note that the owner sees on the post and in the email.
+export const ReviewListingButtons = ({
+  listing,
+  onDone,
+}: {
+  listing: { id: string; title: string; review_status: string };
+  onDone?: () => void;
+}) => {
+  const { t } = useTranslation();
+  const [rejecting, setRejecting] = React.useState(false);
+  const [reason, setReason] = React.useState('');
+  const { run, isPending } = useReviewListing(() => {
+    setRejecting(false);
+    setReason('');
+    onDone?.();
+  });
+  return (
+    <>
+      <Button
+        size='sm'
+        loading={isPending && !rejecting}
+        disabled={isPending}
+        onClick={() => run({ id: listing.id, approve: true })}
+      >
+        <Check /> {t('admin.approveListing')}
+      </Button>
+      {listing.review_status !== 'rejected' && (
+        <Button
+          size='sm'
+          variant='outline'
+          disabled={isPending}
+          onClick={() => setRejecting(true)}
+        >
+          <X /> {t('admin.rejectListing')}
+        </Button>
+      )}
+      <AlertDialog open={rejecting} onOpenChange={setRejecting}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('admin.rejectListingTitle')}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t('admin.rejectListingText', { title: listing.title })}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <Textarea
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+            maxLength={500}
+            rows={3}
+            placeholder={t('admin.rejectReasonPlaceholder')}
+            aria-label={t('admin.rejectReasonPlaceholder')}
+          />
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t('common.cancel')}</AlertDialogCancel>
+            <Button
+              variant='destructive'
+              loading={isPending}
+              onClick={() =>
+                run({
+                  id: listing.id,
+                  approve: false,
+                  reason: reason.trim() || undefined,
+                })
+              }
+            >
+              <X /> {t('admin.rejectListing')}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   );
 };

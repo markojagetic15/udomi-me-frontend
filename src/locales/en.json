@@ -13,7 +13,9 @@
     "previous": "Previous",
     "remove": "Remove",
     "retry": "Try again",
-    "save": "Save"
+    "save": "Save",
+    "yes": "Yes",
+    "no": "No"
   },
   "nav": {
     "account": "My account",
@@ -32,7 +34,8 @@
     "publicProfile": "Public profile",
     "register": "Sign up",
     "settings": "Settings",
-    "stories": "Happy tails"
+    "stories": "Happy tails",
+    "foster": "Foster"
   },
   "category": {
     "dog": "Dog",
@@ -51,7 +54,8 @@
   "listingType": {
     "adoption": "Adoption",
     "lost": "Lost",
-    "found": "Found"
+    "found": "Found",
+    "foster": "Foster home"
   },
   "age": {
     "weeks_one": "{{count}} week",
@@ -86,7 +90,10 @@
     "paused": "Hidden",
     "photo": "Photo",
     "resume": "Show again",
-    "urgent": "Urgent"
+    "urgent": "Urgent",
+    "pendingReview": "Awaiting approval",
+    "rejected": "Not approved",
+    "placed": "Placed"
   },
   "landing": {
     "badge": "Free pet adoption in Croatia",
@@ -242,7 +249,10 @@
     "hiddenBanner": "This pet was removed after a report and isn't publicly visible.",
     "adoptedBanner": "This pet has found a home! 🎉",
     "reunitedBanner": "This animal is back with its owner! 🎉",
-    "pausedBanner": "This pet is hidden for now and isn't publicly visible."
+    "pausedBanner": "This pet is hidden for now and isn't publicly visible.",
+    "pendingBanner": "This pet is waiting for an administrator's approval and isn't public yet. We'll let you know as soon as it's live.",
+    "rejectedBanner": "This post was not approved. Edit and save it to send it for review again.",
+    "placedBanner": "This animal has a foster home! 🎉"
   },
   "contact": {
     "button": "Message {{name}}",
@@ -253,7 +263,8 @@
     "template": {
       "adoption": "Hi! I'm interested in {{title}}. Are they still available for adoption? I'd love to meet.",
       "lost": "Hi! I think I've seen \"{{title}}\".",
-      "found": "Hi! I think \"{{title}}\" is my pet."
+      "found": "Hi! I think \"{{title}}\" is my pet.",
+      "foster": "Hi! I could foster \"{{title}}\" for a while. How does it work?"
     }
   },
   "report": {
@@ -274,30 +285,38 @@
   "adopt": {
     "title": {
       "adopted": "Mark as adopted",
-      "reunited": "Mark as reunited"
+      "reunited": "Mark as reunited",
+      "placed": "Mark as placed"
     },
     "description": {
       "adopted": "Congratulations! The pet leaves search results and appears among the happy tails.",
-      "reunited": "Wonderful! The pet leaves search results and appears among the happy tails."
+      "reunited": "Wonderful! The pet leaves search results and appears among the happy tails.",
+      "placed": "Great! The post disappears from search."
     },
     "confirm": {
       "adopted": "Adopted! 🎉",
-      "reunited": "Reunited! 🎉"
+      "reunited": "Reunited! 🎉",
+      "placed": "It has a foster home! 🎉"
     },
     "menu": {
       "adopted": "Mark as adopted",
-      "reunited": "Mark as reunited"
+      "reunited": "Mark as reunited",
+      "placed": "Mark as placed"
     },
     "editStory": "Edit story",
     "story": "A short story",
     "storyHint": "Shown on the Happy tails page.",
-    "storyPlaceholder": "How are they settling in?"
+    "storyPlaceholder": "How are they settling in?",
+    "adopter": "Who adopted?",
+    "adopterHint": "In two weeks we'll ask them (an on-site notification only) how the pet is settling in.",
+    "adopterNone": "Someone else / rather not say"
   },
   "listingForm": {
     "createTitle": {
       "adoption": "Add a pet for adoption",
       "lost": "Report a lost animal",
-      "found": "Report a found animal"
+      "found": "Report a found animal",
+      "foster": "Foster home needed"
     },
     "createSubtitle": "It's free. The more detail you add, the faster they find the right home.",
     "editTitle": "Edit pet",
@@ -305,12 +324,14 @@
     "type": {
       "adoption": "Adoption",
       "lost": "Lost",
-      "found": "Found"
+      "found": "Found",
+      "foster": "Foster home"
     },
     "typeHint": {
       "adoption": "I'm looking for a new home for an animal",
       "lost": "My pet is missing",
-      "found": "I found an animal"
+      "found": "I found an animal",
+      "foster": "We need a temporary home (shelters only)"
     },
     "photos": "Photos",
     "photosHint": "The first photo is the cover. Drag to reorder.",
@@ -319,12 +340,14 @@
     "titleHint": {
       "adoption": "E.g. the pet's name and a key trait.",
       "lost": "Your pet's name and where they went missing.",
-      "found": "Briefly describe the animal and the place."
+      "found": "Briefly describe the animal and the place.",
+      "foster": "The animal's name and how long it needs a home."
     },
     "titlePlaceholder": {
       "adoption": "Luna - a sweet girl",
       "lost": "Missing Rex, Trnje",
-      "found": "Found black cat, Split"
+      "found": "Found black cat, Split",
+      "foster": "Mici needs a home for 2 months"
     },
     "category": "Species",
     "gender": "Gender",
@@ -341,12 +364,14 @@
     "descriptionHint": {
       "adoption": "Temperament, habits, what they love, what kind of home suits them.",
       "lost": "Looks, markings, collar, where and when they were last seen.",
-      "found": "Looks, condition, where they were found and where they are now."
+      "found": "Looks, condition, where they were found and where they are now.",
+      "foster": "How long, what the shelter covers (food, vet), what kind of home suits it."
     },
     "descriptionPlaceholder": {
       "adoption": "Luna is playful and loves cuddles…",
       "lost": "Rex wears a red collar and has a white patch on his chest…",
-      "found": "Found near the park, calm and well fed…"
+      "found": "Found near the park, calm and well fed…",
+      "foster": "Mici is recovering from surgery and needs a quiet place for about 2 months. We cover food and vet costs…"
     },
     "health": "Health & temperament",
     "temperament": "Temperament",
@@ -364,7 +389,8 @@
     "locationHint": {
       "adoption": "Where the animal is. The map only shows an approximate area.",
       "lost": "Where your pet went missing.",
-      "found": "Where the animal was found."
+      "found": "Where the animal was found.",
+      "foster": "Where the animal is. The map only shows the approximate area."
     },
     "contact": "Contact (optional)",
     "contactHint": "People can always message you through Udomi me. A phone or email here will be public.",
@@ -373,7 +399,9 @@
     "urgent": "Urgent adoption",
     "urgentHint": "Turn on if the animal needs a home as soon as possible.",
     "publish": "Publish",
-    "save": "Save changes"
+    "save": "Save changes",
+    "saleWarning": "The text mentions a price or a sale. Selling animals is not allowed, and posts like this are reviewed by an administrator first.",
+    "feeFreeOnly": "Private users rehome for free. Only verified shelters can ask for a fee."
   },
   "location": {
     "country": "Country",
@@ -406,7 +434,24 @@
     "official": "Official",
     "officialThread": "Official message",
     "officialHint": "A message from the site's admins. You can reply.",
-    "teamBadge": "Team"
+    "teamBadge": "Team",
+    "react": "React",
+    "removeReaction": "Remove your reaction",
+    "seen": "Seen",
+    "sent": "Sent",
+    "photo": "Photo",
+    "addPhoto": "Add a photo",
+    "removePhoto": "Remove photo",
+    "photoInvalid": "Choose an image under 15 MB.",
+    "photoFailed": "The photo didn't upload. Please try again.",
+    "block": "Block",
+    "unblock": "Unblock",
+    "blockTitle": "Block {{name}}?",
+    "blockText": "They won't be able to message you, react to messages or contact you about other pets, and you won't be able to message them. They aren't told they've been blocked. If they're harassing you, also report them from the post.",
+    "blockedToast": "User blocked",
+    "unblockedToast": "User unblocked",
+    "youBlocked": "You've blocked this user.",
+    "cantReply": "You can no longer write in this conversation."
   },
   "notifications": {
     "markAllRead": "Mark all read",
@@ -421,7 +466,14 @@
     "shelterRejected": "Verification request for {{name}} wasn't approved",
     "shelterApplication": "New shelter request: {{name}}",
     "generic": "New notification",
-    "listingRemoved": "An admin deleted your post \"{{title}}\""
+    "listingRemoved": "An admin deleted your post \"{{title}}\"",
+    "listingPending": "{{name}} posted \"{{title}}\", which is awaiting approval",
+    "listingApproved": "\"{{title}}\" was approved and is now public",
+    "listingRejected": "\"{{title}}\" was not approved",
+    "adoptionFollowup": "How is {{title}} doing in the new home? Tell us, with a photo 🐾",
+    "adoptionStoryPrompt": "It's been two weeks since {{title}} was adopted. Add a short story for Happy tails?",
+    "adopterUpdate": "{{name}} sent an update about {{title}} 🐾",
+    "shelterDonationChanged": "{{name}} changed its donation IBAN"
   },
   "profile": {
     "viewPublic": "View public profile",
@@ -445,6 +497,7 @@
     "profileHint": "Other users see your first name and last initial.",
     "changePhoto": "Change photo",
     "emailHint": "Your email address isn't public.",
+    "phoneHint": "Not shown publicly. Filled in as the contact number when you post a new listing.",
     "notifications": "Notifications",
     "emailNotifications": "Email notifications",
     "emailNotificationsHint": "New messages, interest in your pets and new matches for saved searches.",
@@ -463,7 +516,19 @@
     "deleteButton": "Delete account",
     "deleteConfirmTitle": "Permanently delete your account?",
     "deleteConfirmText": "The account {{email}} and all your pets, photos and messages will be permanently deleted. Type \"{{word}}\" to confirm.",
-    "deleteWord": "delete"
+    "deleteWord": "delete",
+    "twoFactor": "Two-factor login",
+    "twoFactorHint": "Besides your password, ask for a code from an authenticator app (Google Authenticator, Authy, 1Password...) when logging in.",
+    "twoFactorOnHint": "On. Logging in asks for a code from your authenticator app.",
+    "twoFactorSetup": "Set up",
+    "twoFactorScan": "Scan this QR code with your authenticator app.",
+    "twoFactorManual": "Can't scan it? Enter this key instead:",
+    "twoFactorConfirmLabel": "Code from the app",
+    "twoFactorEnable": "Turn on",
+    "twoFactorEnabled": "Two-factor login is on. Other devices have been logged out.",
+    "twoFactorDisableLabel": "To turn it off, enter a current code from the app",
+    "twoFactorDisable": "Turn off",
+    "twoFactorDisabled": "Two-factor login is off"
   },
   "shelter": {
     "title": "Shelter or rescue",
@@ -483,7 +548,13 @@
     "statusPending": "Your request is waiting for an admin to review it.",
     "statusRejected": "Your request wasn't approved. Add more details and submit again.",
     "verified": "Verified shelter",
-    "verifiedHint": "Admins have checked this organisation."
+    "verifiedHint": "Admins have checked this organisation.",
+    "donationsTitle": "Donations",
+    "donationsHint": "Shown on the shelter's public profile. Our team reviews IBAN changes.",
+    "iban": "IBAN for donations",
+    "ibanInvalid": "Check the IBAN (e.g. HR12 3456 7890 1234 5678 9).",
+    "donationUrl": "Donation link",
+    "donationUrlHint": "E.g. PayPal or a donation page on your website."
   },
   "auth": {
     "loginTitle": "Welcome back",
@@ -526,7 +597,12 @@
     "quote": "\"Until one has loved an animal, a part of one's soul remains unawakened.\"",
     "quoteSub": "- Anatole France",
     "checkingLink": "Checking your link...",
-    "resetFor": "New password for {{email}}"
+    "resetFor": "New password for {{email}}",
+    "mfaTitle": "Two-factor login",
+    "mfaSubtitle": "Enter the 6-digit code from your authenticator app.",
+    "mfaCode": "Code",
+    "mfaVerify": "Verify",
+    "mfaBack": "Back to login"
   },
   "verify": {
     "banner": "Confirm your email address ({{email}}) to add pets and send messages.",
@@ -635,7 +711,9 @@
       "active": "Active",
       "paused": "Hidden by owner",
       "adopted": "Adopted",
-      "hidden": "Removed by admin"
+      "hidden": "Removed by admin",
+      "pending": "Awaiting approval",
+      "rejected": "Rejected"
     },
     "actionLog": {
       "ban_user": "banned user",
@@ -648,7 +726,9 @@
       "approve_shelter": "approved shelter",
       "reject_shelter": "rejected shelter",
       "message_user": "messaged user",
-      "broadcast_message": "messaged users:"
+      "broadcast_message": "messaged users:",
+      "approve_listing": "approved the pet",
+      "reject_listing": "rejected the pet"
     },
     "tabMessages": "Messages",
     "sendMessage": "Send message",
@@ -679,7 +759,38 @@
       "all": "Everyone except banned",
       "posters": "Posted at least one pet",
       "shelters": "Approved shelters only"
-    }
+    },
+    "tabApprovals": "Approvals",
+    "statApprovals": "Awaiting approval",
+    "approveListing": "Approve",
+    "rejectListing": "Reject",
+    "rejectListingTitle": "Reject this post?",
+    "rejectListingText": "The owner of \"{{title}}\" will be notified and can edit the post and send it again.",
+    "rejectReasonPlaceholder": "Reason for the owner (optional), e.g. \"Selling is not allowed.\"",
+    "reviewReason": {
+      "first_listing": "First post",
+      "selling_words": "Possible sale"
+    },
+    "rejectedNote": "Rejected. Reason: {{reason}}",
+    "noApprovals": "Nothing awaiting approval",
+    "noApprovalsText": "New users' first posts and posts mentioning a price or sale show up here.",
+    "details": "Details",
+    "createShelter": "New shelter",
+    "createShelterHint": "Opens a verified shelter profile with no password. The shelter gets a link to set its own password and take over the profile.",
+    "createShelterSubmit": "Create profile",
+    "shelterInvite": "Password link",
+    "shelterInviteHint": "The shelter hasn't set a password yet. A new link cancels all earlier ones.",
+    "shelterInviteHasPassword": "The shelter already has a password - this link sets a new one. A new link cancels all earlier ones.",
+    "shelterInviteSubmit": "Create link",
+    "inviteSendEmail": "Also send the link by email",
+    "inviteEmailed": "The link was emailed. You can also copy it and send it personally (e.g. via Facebook):",
+    "inviteNotEmailed": "No email was sent. Copy the link and send it to the shelter:",
+    "inviteExpires": "Valid until {{date}}, single use.",
+    "donations": "Donation details",
+    "donationsSaved": "Donation details saved",
+    "twoFactorRequired": "Turn on two-factor login first",
+    "twoFactorRequiredHint": "The admin panel can change and delete other people's data, so it needs two-factor login on your account.",
+    "twoFactorRequiredAction": "Go to settings"
   },
   "toast": {
     "saved": "Saved",
@@ -688,7 +799,9 @@
     "listingDeleted": "Pet removed",
     "listingActivated": "Pet is visible again",
     "listingPaused": "Pet hidden for now",
-    "markedAdopted": "Congratulations! 🎉"
+    "markedAdopted": "Congratulations! 🎉",
+    "listingPending": "Saved! An administrator reviews your first post, and we'll let you know when it's live.",
+    "listingPendingAgain": "Saved. The post was sent to an administrator for review."
   },
   "validation": {
     "required": "Required",
@@ -740,7 +853,24 @@
     "INVALID_VERIFICATION_LINK": "This confirmation link is invalid or has already been used.",
     "ACCOUNT_BANNED": "This account has been blocked for breaking the rules.",
     "EMAIL_NOT_CONFIGURED": "Sending email isn't available right now.",
-    "RESET_LINK_EXPIRED": "This password reset link has expired (links are valid for 1 hour). Request a new one."
+    "RESET_LINK_EXPIRED": "This password reset link has expired (links are valid for 1 hour). Request a new one.",
+    "FEE_NOT_ALLOWED": "Private users can't ask for an adoption fee.",
+    "LISTING_LIMIT_REACHED": "You can have at most 3 active pets for adoption. Mark one as adopted or pause it.",
+    "DAILY_LISTING_LIMIT": "You've already posted a pet today. You can add another in 24 hours.",
+    "APPLICATION_REQUIRED": "Please fill in the adoption questionnaire.",
+    "PASSWORD_NOT_SET": "No password set yet. Use the link we sent you, or request a new one via \"Forgot password\".",
+    "IMPORT_NOT_CONFIGURED": "Import is off (ANTHROPIC_API_KEY is missing on the server).",
+    "IMPORT_FAILED": "Couldn't read the post. Try again or fill in the form manually.",
+    "NOT_A_VERIFIED_SHELTER": "The selected account is not a verified shelter.",
+    "FOSTER_SHELTERS_ONLY": "Only verified shelters can ask for foster homes.",
+    "BLOCKED": "You can't message this user.",
+    "CANNOT_BLOCK": "Official conversations can't be blocked.",
+    "INVALID_IBAN": "That IBAN isn't valid.",
+    "NOT_A_CANDIDATE": "That person hasn't messaged about this pet.",
+    "INVALID_2FA_CODE": "That code isn't right. Check the time on your phone and try the latest code.",
+    "MFA_EXPIRED": "The login step expired. Log in again.",
+    "ADMIN_2FA_REQUIRED": "Turn on two-factor login in your settings to use the admin panel.",
+    "TWO_FACTOR_ALREADY_ON": "Two-factor login is already on."
   },
   "errorPage": {
     "home": "Home",
@@ -796,11 +926,132 @@
     "privacy": "Privacy",
     "terms": "Terms of use",
     "rights": "All rights reserved.",
-    "madeWith": "Made with 🐾 in Croatia"
+    "madeWith": "Made with 🐾 in Croatia",
+    "coffee": "Buy me a coffee",
+    "coffeeHint": "Udomi me is free. If you want to help keep it that way:",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "Match device"
   },
   "legal": {
     "effective": "Effective from {{date}}",
     "privacyTitle": "Privacy policy",
     "termsTitle": "Terms of use"
+  },
+  "application": {
+    "title": "Adoption enquiry: {{title}}",
+    "description": "A few questions help {{name}} decide. Your email stays hidden - you talk through Udomi me.",
+    "housing": "I live in a",
+    "housingType": {
+      "house": "House",
+      "flat": "Flat"
+    },
+    "hasYard": "I have a yard or garden",
+    "renting": "I'm renting",
+    "landlordOk": "My landlord allows pets",
+    "hasChildren": "There are children in the household",
+    "hoursAlone": "How many hours a day would the pet be alone?",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "otherPets": "Other pets in the household",
+    "otherPetsPlaceholder": "e.g. a cat, 5 years old",
+    "experience": "Experience with pets",
+    "experiencePlaceholder": "e.g. grew up with dogs, had a cat for 12 years",
+    "message": "Message",
+    "send": "Send enquiry",
+    "cardTitle": "Adoption questionnaire"
+  },
+  "safety": {
+    "navTitle": "Safe adoption",
+    "title": "Safe adoption",
+    "intro": "A few rules that protect you and the animal. Udomi me connects people; the adoption decision is yours.",
+    "contractTitle": "Adoption contract",
+    "contractText": "A free printable template. Sign it when the animal is handed over; each side keeps a copy.",
+    "openContract": "Open contract",
+    "print": "Print",
+    "readMore": "Safe adoption tips",
+    "contactHint": "Never pay in advance, and meet the pet in person."
+  },
+  "trust": {
+    "memberSince": "Member since {{date}}",
+    "google": "Signed in with Google",
+    "emailVerified": "Email verified",
+    "emailUnverified": "Email not verified",
+    "rehomed_one": "{{count}} pet rehomed",
+    "rehomed_other": "{{count}} pets rehomed",
+    "active_one": "{{count}} active pet",
+    "active_other": "{{count}} active pets",
+    "reports_one": "{{count}} upheld report",
+    "reports_other": "{{count}} upheld reports"
+  },
+  "adminImport": {
+    "title": "Admin: post for a shelter",
+    "hint": "Post a pet on behalf of a verified shelter. Paste the post's text from Facebook, Instagram or their website and Claude fills in the form - check everything before publishing. Add the photos first (below) and Claude looks at them too.",
+    "postAs": "Post as",
+    "self": "Me (my account)",
+    "searchShelter": "Search shelters…",
+    "sourceUrl": "Original post",
+    "postText": "Post text",
+    "postTextHint": "One animal per post. Get the shelter's permission before reusing their posts and photos.",
+    "fill": "Fill in the form",
+    "filled": "Form filled in. Check the details before publishing.",
+    "addPet": "Add a pet for this shelter"
+  },
+  "foster": {
+    "title": "Foster homes",
+    "subtitle": "Shelters looking for people who can take an animal in for a while until it finds a permanent home.",
+    "explainer": "A foster carer gives an animal a home for a few weeks or months. The shelter usually covers food and vet costs; you provide warmth and quiet. Only verified shelters can post here.",
+    "post": "Ask for a foster home"
+  },
+  "poster": {
+    "open": "Print a poster",
+    "print": "Print",
+    "back": "Back to the post",
+    "hint": "A4 poster with a QR code and tear-off strips. In the print dialog pick A4 and turn on background graphics.",
+    "heading": {
+      "lost": {
+        "male": "Lost",
+        "female": "Lost",
+        "unknown": "Lost"
+      },
+      "found": {
+        "male": "Found",
+        "female": "Found",
+        "unknown": "Found"
+      }
+    },
+    "when": {
+      "lost": "Lost: {{details}}",
+      "found": "Found: {{details}}"
+    },
+    "call": {
+      "lost": "Seen this pet? Please call:",
+      "found": "Is this your pet? Get in touch:"
+    },
+    "noPhone": "Send a message through Udomi me (scan the QR code).",
+    "scan": "More photos and message the owner:"
+  },
+  "donate": {
+    "title": "Support {{name}}",
+    "hint": "Donations go straight to the shelter. Udomi me isn't involved and keeps nothing.",
+    "recipient": "Recipient",
+    "copy": "Copy IBAN",
+    "copied": "Copied",
+    "copyFailed": "Couldn't copy. Select the IBAN and copy it manually.",
+    "online": "Donate online",
+    "support": "Support the shelter"
+  },
+  "followup": {
+    "title": "How is {{name}}?",
+    "hint": "Write a few words and add a photo. It's shown on the post and in Happy tails, and the previous owner is notified.",
+    "text": "How are they settling in?",
+    "placeholder": "Already sleeping on the sofa and loves walks…",
+    "addPhoto": "Add a photo",
+    "send": "Post",
+    "thanks": "Thank you! Your story is posted 🐾",
+    "thanksText": "Thanks for letting us know! Your story is shown on the post and in Happy tails.",
+    "edit": "Edit",
+    "fromFamily": "An update from the new family"
   }
 }

@@ -10,11 +10,27 @@ import {
   DialogHeader,
   DialogTitle,
   FormField,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   Textarea,
 } from '_shared';
-import { Listing, useMarkAsAdopted, useUpdateStory } from '_entities/listing';
+import {
+  doneKind,
+  Listing,
+  useAdopterCandidates,
+  useMarkAsAdopted,
+  useUpdateStory,
+} from '_entities/listing';
+import { publicName } from '_entities/user';
 
-// Mark adopted/reunited (or, if already adopted, edit the success story).
+const NOBODY = 'none';
+
+// Mark adopted/reunited/placed (or, if already done, edit the story). For
+// adoptions the owner may say who adopted, out of the people who messaged
+// about the pet: two weeks later they're asked for an update (in-app only).
 export const AdoptDialog = ({
   listing,
   open,
@@ -33,8 +49,11 @@ export const AdoptDialog = ({
   const { updateStory, isPending: saving } = useUpdateStory({
     onSuccess: close,
   });
-  const kind = listing.listing_type === 'adoption' ? 'adopted' : 'reunited';
+  const kind = doneKind(listing.listing_type);
   const editing = listing.is_adopted;
+  const pickAdopter = open && !editing && listing.listing_type === 'adoption';
+  const { candidates } = useAdopterCandidates(listing.id, pickAdopter);
+  const [adopterId, setAdopterId] = React.useState(NOBODY);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -48,6 +67,31 @@ export const AdoptDialog = ({
             {t(`adopt.description.${kind}`)}
           </DialogDescription>
         </DialogHeader>
+        {pickAdopter && candidates.length > 0 && (
+          <FormField
+            label={t('adopt.adopter')}
+            optional={t('common.optional')}
+            hint={t('adopt.adopterHint')}
+          >
+            {(ctl) => (
+              <Select value={adopterId} onValueChange={setAdopterId}>
+                <SelectTrigger {...ctl}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={NOBODY}>
+                    {t('adopt.adopterNone')}
+                  </SelectItem>
+                  {candidates.map((u) => (
+                    <SelectItem key={u.id} value={u.id}>
+                      {publicName(u)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
+          </FormField>
+        )}
         <FormField
           label={t('adopt.story')}
           optional={t('common.optional')}
@@ -70,7 +114,11 @@ export const AdoptDialog = ({
             onClick={() =>
               editing
                 ? updateStory({ id: listing.id, adoption_story: story })
-                : markAsAdopted({ id: listing.id, adoption_story: story })
+                : markAsAdopted({
+                    id: listing.id,
+                    adoption_story: story,
+                    adopter_id: adopterId === NOBODY ? undefined : adopterId,
+                  })
             }
           >
             {editing ? t('common.save') : t(`adopt.confirm.${kind}`)}

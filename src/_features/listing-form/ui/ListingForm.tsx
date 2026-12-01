@@ -1,7 +1,15 @@
 import * as React from 'react';
 import { Controller, UseFormReturn } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { HeartHandshake, Search, SearchCheck } from 'lucide-react';
+import {
+  AlertTriangle,
+  Home,
+  HeartHandshake,
+  Search,
+  SearchCheck,
+} from 'lucide-react';
+import { useGlobalContext } from '_app';
+import { isVerifiedShelter } from '_entities/user';
 import {
   Button,
   Card,
@@ -26,8 +34,8 @@ import {
   Textarea,
   cn,
 } from '_shared';
-import { CATEGORIES, ListingType } from '_entities/listing';
-import { ListingFormValues } from '../model';
+import { CATEGORIES, isPetProfile, ListingType } from '_entities/listing';
+import { ListingFormValues, looksLikeSale } from '../model';
 import { ImageUploader } from './ImageUploader';
 
 const Section = ({
@@ -52,6 +60,7 @@ const TYPE_OPTIONS: { type: ListingType; icon: React.ReactNode }[] = [
   { type: 'adoption', icon: <HeartHandshake className='h-6 w-6' /> },
   { type: 'lost', icon: <Search className='h-6 w-6' /> },
   { type: 'found', icon: <SearchCheck className='h-6 w-6' /> },
+  { type: 'foster', icon: <Home className='h-6 w-6' /> },
 ];
 
 const TRAITS = [
@@ -87,9 +96,22 @@ export const ListingForm = ({
     formState: { errors },
   } = form;
   const type = watch('listing_type');
-  const isAdoption = type === 'adoption';
+  // Adoption and foster share the animal-profile fields; only adoption has a fee.
+  const isAdoption = isPetProfile(type);
   const feeMode = watch('fee_mode');
   const description = watch('description') ?? '';
+  const title = watch('title') ?? '';
+  const { user, isAdmin } = useGlobalContext();
+  // Private users rehome for free (backend: FEE_NOT_ALLOWED). A fee already
+  // saved on an older post stays visible so it can be removed.
+  const trusted = isAdmin || isVerifiedShelter(user);
+  const canCharge = trusted || feeMode === 'fee';
+  // Foster requests are for verified shelters (backend FOSTER_SHELTERS_ONLY).
+  const typeOptions = TYPE_OPTIONS.filter(
+    (o) => o.type !== 'foster' || trusted
+  );
+  const saleWarning =
+    isAdoption && !canCharge && looksLikeSale(title, description);
 
   return (
     <form onSubmit={submit} noValidate className='flex flex-col gap-5'>
@@ -102,9 +124,14 @@ export const ListingForm = ({
               <RadioGroup
                 value={field.value}
                 onValueChange={field.onChange}
-                className='grid-cols-1 sm:grid-cols-3'
+                className={cn(
+                  'grid-cols-1',
+                  typeOptions.length > 3
+                    ? 'sm:grid-cols-2 lg:grid-cols-4'
+                    : 'sm:grid-cols-3'
+                )}
               >
-                {TYPE_OPTIONS.map((o) => (
+                {typeOptions.map((o) => (
                   <RadioCard
                     key={o.type}
                     value={o.type}
@@ -323,6 +350,15 @@ export const ListingForm = ({
             placeholder={t(`listingForm.descriptionPlaceholder.${type}`)}
           />
         </FormField>
+        {saleWarning && (
+          <div
+            role='alert'
+            className='flex items-start gap-2 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/40 p-3 text-sm text-amber-900 dark:text-amber-200'
+          >
+            <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0' />
+            <p>{t('listingForm.saleWarning')}</p>
+          </div>
+        )}
       </Section>
 
       <Section title={t('listingForm.health')}>
@@ -381,10 +417,12 @@ export const ListingForm = ({
         </FormField>
       </Section>
 
-      {isAdoption && (
+      {type === 'adoption' && (
         <Section
           title={t('listingForm.fee')}
-          description={t('listingForm.feeHint')}
+          description={
+            canCharge ? t('listingForm.feeHint') : t('listingForm.feeFreeOnly')
+          }
         >
           <Controller
             control={control}
@@ -393,9 +431,15 @@ export const ListingForm = ({
               <RadioGroup
                 value={field.value}
                 onValueChange={field.onChange}
-                className='grid-cols-1 sm:grid-cols-3'
+                className={cn(
+                  'grid-cols-1',
+                  canCharge ? 'sm:grid-cols-3' : 'sm:grid-cols-2'
+                )}
               >
-                {(['free', 'fee', 'unspecified'] as const).map((m) => (
+                {(canCharge
+                  ? (['free', 'fee', 'unspecified'] as const)
+                  : (['free', 'unspecified'] as const)
+                ).map((m) => (
                   <RadioCard key={m} value={m}>
                     {t(`listingForm.feeMode.${m}`)}
                   </RadioCard>
@@ -492,7 +536,7 @@ export const ListingForm = ({
               className={cn(
                 'flex cursor-pointer items-center justify-between gap-4 rounded-xl border p-5 transition',
                 field.value
-                  ? 'border-terracotta-500 bg-terracotta-50'
+                  ? 'border-terracotta-500 bg-terracotta-50 dark:bg-terracotta-700/15'
                   : 'bg-card'
               )}
             >

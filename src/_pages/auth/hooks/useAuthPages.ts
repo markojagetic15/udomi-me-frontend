@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { FormEvent, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +7,7 @@ import {
   useCheckResetToken,
   useForgotPassword,
   useLogin,
+  useLogin2fa,
   useRegister,
   useResetPassword,
 } from '_entities/user';
@@ -31,9 +32,21 @@ export const useLoginPage = () => {
     searchParams.get('error') === 'banned' ? t('errors.ACCOUNT_BANNED') : ''
   );
   const form = useForm({ resolver: yupResolver(loginSchema(t)) });
+  // Code step: after the password, or straight away when Google login
+  // redirects here with ?mfa=1.
+  const [mfa, setMfa] = useState(searchParams.get('mfa') === '1');
+  const [code, setCode] = useState('');
   const { login, isPending } = useLogin({
     onSuccess: () => navigate(next, { replace: true }),
+    onMfaRequired: () => setMfa(true),
     onError: (e) => setServerError(errorMessage(e, t)),
+  });
+  const { login2fa, isPending: isVerifying } = useLogin2fa({
+    onSuccess: () => navigate(next, { replace: true }),
+    onError: (e) => {
+      setCode('');
+      setServerError(errorMessage(e, t));
+    },
   });
   return {
     form,
@@ -44,6 +57,23 @@ export const useLoginPage = () => {
       setServerError('');
       login(v);
     }),
+    mfa: {
+      active: mfa,
+      code,
+      setCode: (v: string) => setCode(v.replace(/\D/g, '').slice(0, 6)),
+      isPending: isVerifying,
+      onSubmit: (e: FormEvent) => {
+        e.preventDefault();
+        setServerError('');
+        login2fa({ code });
+      },
+      // MFA_EXPIRED means the 5-minute pending step ran out: start over.
+      restart: () => {
+        setMfa(false);
+        setCode('');
+        setServerError('');
+      },
+    },
   };
 };
 

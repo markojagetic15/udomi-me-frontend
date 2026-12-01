@@ -23,7 +23,17 @@ export const CATEGORIES: { key: Category; emoji: string }[] = [
 export const categoryEmoji = (c?: Category | null) =>
   CATEGORIES.find((x) => x.key === c)?.emoji ?? '🐾';
 
-export type ListingType = 'adoption' | 'lost' | 'found';
+export type ListingType = 'adoption' | 'lost' | 'found' | 'foster';
+
+// 'foster' (privremeni smještaj, verified shelters only) is the same animal
+// profile as adoption: birth date, temperament, questionnaire. Mirrors
+// isPetProfile in the backend's Listing.entity.ts.
+export const isPetProfile = (t: ListingType | null | undefined) =>
+  !t || t === 'adoption' || t === 'foster';
+
+// What "closing" a listing means for its type (adopt.* locale keys).
+export const doneKind = (t: ListingType) =>
+  t === 'adoption' ? 'adopted' : t === 'foster' ? 'placed' : 'reunited';
 export type Gender = 'male' | 'female' | 'unknown';
 
 export interface Image {
@@ -62,8 +72,19 @@ export interface Listing {
   is_adopted: boolean;
   is_active: boolean;
   is_hidden: boolean;
+  // Pre-moderation: only 'approved' is public.
+  review_status: 'pending' | 'approved' | 'rejected';
+  review_reason: 'first_listing' | 'selling_words' | null;
+  rejection_reason: string | null;
+  source_url?: string | null;
   adopted_at: string | null;
   adoption_story: string | null;
+  // The adopter's answer to the two-week follow-up.
+  adopter_update?: string | null;
+  adopter_update_image?: string | null;
+  adopter_update_at?: string | null;
+  // Single-listing endpoint: the viewer is the named adopter (can post the update).
+  viewer_is_adopter?: boolean;
   number_of_interested_users: number;
   created_at: string;
   updated_at: string;
@@ -101,6 +122,9 @@ export interface ListingInput {
   lng?: number;
   phone_number?: string;
   email?: string;
+  // Admin only: post as a verified shelter / where it was imported from.
+  on_behalf_of?: string;
+  source_url?: string;
 }
 
 export const firstImage = (l: Pick<Listing, 'images'>) =>

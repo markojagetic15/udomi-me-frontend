@@ -12,7 +12,7 @@ export const errorMessage = (error: unknown, t: TFunction) => {
   const e = error as ApiError;
   const status = e?.response?.status ?? 0;
   const msg = e?.message ?? '';
-  if (/^[A-Z][A-Z_]+$/.test(msg))
+  if (/^[A-Z][A-Z0-9_]+$/.test(msg))
     return t(`errors.${msg}`, { defaultValue: t('errors.generic') });
   if (status === 429) return t('errors.rateLimited');
   if (status === 0 || status >= 500) return t('errors.server');

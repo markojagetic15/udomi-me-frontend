@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { AdopterUpdateView } from '_features/listing-actions';
 import { Quote } from 'lucide-react';
 import { categoryEmoji, firstImage } from '_entities/listing';
 import { publicName } from '_entities/user';
@@ -84,15 +85,18 @@ export const Stories = () => {
                       </p>
                     </div>
                     {s.adoption_story ? (
-                      <blockquote className='relative rounded-lg bg-sage-50 p-4 pl-10 text-sm leading-relaxed text-foreground/80'>
+                      <blockquote className='relative rounded-lg bg-sage-50 dark:bg-sage-900/30 p-4 pl-10 text-sm leading-relaxed text-foreground/80'>
                         <Quote className='absolute left-3 top-4 h-4 w-4 text-sage-400' />
                         {s.adoption_story}
                       </blockquote>
                     ) : (
-                      <p className='text-sm text-muted-foreground'>
-                        {t('stories.noStory')}
-                      </p>
+                      !s.adopter_update && (
+                        <p className='text-sm text-muted-foreground'>
+                          {t('stories.noStory')}
+                        </p>
+                      )
                     )}
+                    <AdopterUpdateView listing={s} />
                   </div>
                 </article>
               );

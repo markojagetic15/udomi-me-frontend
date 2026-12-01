@@ -4,7 +4,13 @@ import { Clock, MapPin } from 'lucide-react';
 import { useGlobalContext } from '_app';
 import { Badge, cn, formatAge, formatDate, formatPrice } from '_shared';
 import { isVerifiedShelter, ShelterBadge } from '../../user';
-import { categoryEmoji, firstImage, Listing } from '../model';
+import {
+  categoryEmoji,
+  doneKind,
+  firstImage,
+  isPetProfile,
+  Listing,
+} from '../model';
 import { FavoriteButton } from './FavoriteButton';
 
 export const ListingCard = ({
@@ -18,7 +24,8 @@ export const ListingCard = ({
   const { user } = useGlobalContext();
   const isOwner = !!user && listing.user?.id === user.id;
   const image = firstImage(listing);
-  const isLostFound = listing.listing_type !== 'adoption';
+  const isLostFound = !isPetProfile(listing.listing_type);
+  const isFoster = listing.listing_type === 'foster';
   const age = formatAge(listing.date_of_birth, t);
   const price = formatPrice(listing.adoption_fee, t);
   const place =
@@ -45,6 +52,9 @@ export const ListingCard = ({
           </div>
         )}
         <div className='absolute left-2.5 top-2.5 flex flex-wrap gap-1.5'>
+          {isFoster && (
+            <Badge variant='secondary'>{t('listingType.foster')}</Badge>
+          )}
           {isLostFound && (
             <Badge
               variant={listing.listing_type === 'lost' ? 'urgent' : 'default'}
@@ -57,11 +67,17 @@ export const ListingCard = ({
           )}
           {showStatus && listing.is_adopted && (
             <Badge variant='success'>
-              {isLostFound ? t('listing.reunited') : t('listing.adopted')}
+              {t(`listing.${doneKind(listing.listing_type)}`)}
             </Badge>
           )}
           {showStatus && !listing.is_adopted && listing.is_active === false && (
             <Badge variant='glass'>{t('listing.paused')}</Badge>
+          )}
+          {showStatus && listing.review_status === 'pending' && (
+            <Badge variant='glass'>{t('listing.pendingReview')}</Badge>
+          )}
+          {showStatus && listing.review_status === 'rejected' && (
+            <Badge variant='destructive'>{t('listing.rejected')}</Badge>
           )}
           {showStatus && listing.is_hidden && (
             <Badge variant='destructive'>{t('listing.hiddenByAdmin')}</Badge>
@@ -85,7 +101,7 @@ export const ListingCard = ({
           </h3>
           {listing.gender === 'male' ? (
             <span
-              className='mt-0.5 shrink-0 text-lg font-bold leading-none text-sky-600'
+              className='mt-0.5 shrink-0 text-lg font-bold leading-none text-sky-600 dark:text-sky-400'
               role='img'
               aria-label={t('gender.male')}
             >

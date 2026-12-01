@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import {
   BadgeCheck,
   Ban,
@@ -6,17 +7,21 @@ import {
   Flag,
   History,
   Home,
+  Hourglass,
   LayoutGrid,
   Megaphone,
   PawPrint,
   Shield,
+  ShieldCheck,
   Users,
 } from 'lucide-react';
 import { useGlobalContext } from '_app';
 import { AdminStats } from '_entities/admin';
 import {
   Badge,
+  Button,
   Card,
+  EmptyState,
   PageHeader,
   Tabs,
   TabsContent,
@@ -26,6 +31,7 @@ import {
 } from '_shared';
 import { useAdminPage } from '../hooks';
 import { ActivityTab } from './ActivityTab';
+import { ApprovalsTab } from './ApprovalsTab';
 import { ListingSheet } from './ListingSheet';
 import { MessagesTab } from './MessagesTab';
 import { PetsTab } from './PetsTab';
@@ -52,7 +58,7 @@ const Stat = ({
     onClick={onClick}
     className={cn(
       'flex items-center gap-4 p-5',
-      highlight && 'border-terracotta-500/50 bg-terracotta-50',
+      highlight && 'border-terracotta-500/50 bg-terracotta-50 dark:bg-terracotta-700/15',
       onClick && 'cursor-pointer transition hover:shadow-lift'
     )}
   >
@@ -72,6 +78,13 @@ const Overview = ({ s, go }: { s?: AdminStats; go: (tab: string) => void }) => {
   const { t } = useTranslation();
   return (
     <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
+      <Stat
+        icon={<Hourglass />}
+        label={t('admin.statApprovals')}
+        value={s?.pendingListings}
+        highlight={!!s?.pendingListings}
+        onClick={() => go('approvals')}
+      />
       <Stat
         icon={<Flag />}
         label={t('admin.statReports')}
@@ -118,7 +131,33 @@ const Overview = ({ s, go }: { s?: AdminStats; go: (tab: string) => void }) => {
   );
 };
 
+// The admin API refuses (ADMIN_2FA_REQUIRED) until the admin has two-factor
+// login on, so show the way there instead of a panel full of errors.
 export const Admin = () => {
+  const { t } = useTranslation();
+  const { user } = useGlobalContext();
+  if (user && !user.totp_enabled)
+    return (
+      <div className='container py-8 sm:py-10'>
+        <PageHeader title={t('admin.title')} />
+        <EmptyState
+          icon={<ShieldCheck />}
+          title={t('admin.twoFactorRequired')}
+          description={t('admin.twoFactorRequiredHint')}
+          action={
+            <Button asChild>
+              <Link to='/profile?tab=settings'>
+                {t('admin.twoFactorRequiredAction')}
+              </Link>
+            </Button>
+          }
+        />
+      </div>
+    );
+  return <AdminPanel />;
+};
+
+const AdminPanel = () => {
   const { t } = useTranslation();
   const { user } = useGlobalContext();
   const a = useAdminPage();
@@ -136,6 +175,10 @@ export const Admin = () => {
         <TabsList className='w-full justify-start sm:w-auto'>
           <TabsTrigger value='overview'>
             <LayoutGrid /> {t('admin.tabOverview')}
+          </TabsTrigger>
+          <TabsTrigger value='approvals'>
+            <Hourglass /> {t('admin.tabApprovals')}{' '}
+            {count(a.stats?.pendingListings)}
           </TabsTrigger>
           <TabsTrigger value='reports'>
             <Flag /> {t('admin.tabReports')} {count(a.stats?.openReports)}
@@ -159,6 +202,9 @@ export const Admin = () => {
         </TabsList>
         <TabsContent value='overview'>
           <Overview s={a.stats} go={a.setTab} />
+        </TabsContent>
+        <TabsContent value='approvals'>
+          <ApprovalsTab onOpenListing={a.openListing} onOpenUser={a.openUser} />
         </TabsContent>
         <TabsContent value='reports'>
           <ReportsTab onOpenUser={a.openUser} onOpenListing={a.openListing} />

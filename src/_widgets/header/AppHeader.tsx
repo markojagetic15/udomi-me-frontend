@@ -35,6 +35,7 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 
 const NAV = [
   { to: '/browse', key: 'nav.adopt' },
+  { to: '/foster', key: 'nav.foster' },
   { to: '/lost-found', key: 'nav.lostFound' },
   { to: '/stories', key: 'nav.stories' },
 ] as const;

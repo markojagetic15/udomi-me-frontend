@@ -6,7 +6,7 @@ import { useListingForm } from '_features/listing-form';
 export const useEditListingPage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { user } = useGlobalContext();
+  const { user, isAdmin } = useGlobalContext();
   const { getListing } = useGetListing(id);
   const listing = getListing.data?.listing;
   const { updateListing, isPending } = useUpdateListing({
@@ -28,7 +28,10 @@ export const useEditListingPage = () => {
     listing,
     isPending,
     isLoading: getListing.isLoading,
-    notAllowed: !!listing && listing.user?.id !== user?.id,
+    notAllowed:
+      !!listing &&
+      listing.user?.id !== user?.id &&
+      !(isAdmin && listing.user?.account_type === 'shelter'),
     notFound: getListing.isError,
     cancel: () => navigate(`/animal/${id}`),
   };

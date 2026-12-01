@@ -44,7 +44,9 @@ export type AdminActionType =
   | 'approve_shelter'
   | 'reject_shelter'
   | 'message_user'
-  | 'broadcast_message';
+  | 'broadcast_message'
+  | 'approve_listing'
+  | 'reject_listing';
 
 export interface AdminActionEntry {
   id: string;
@@ -83,6 +85,7 @@ export interface AdminStats {
   verifiedShelters: number;
   bannedUsers: number;
   hiddenListings: number;
+  pendingListings: number;
 }
 
 export const USER_FILTERS = [
@@ -101,5 +104,7 @@ export const LISTING_STATUSES = [
   'paused',
   'adopted',
   'hidden',
+  'pending',
+  'rejected',
 ] as const;
 export type ListingStatusFilter = (typeof LISTING_STATUSES)[number];

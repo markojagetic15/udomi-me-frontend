@@ -1,6 +1,7 @@
 export * from './lib/utils';
 export * from './lib/format';
 export * from './lib/photon';
+export * from './lib/theme';
 export * from './ui/alert-dialog';
 export * from './ui/avatar';
 export * from './ui/badge';

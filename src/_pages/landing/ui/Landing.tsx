@@ -15,11 +15,16 @@ import {
   ListingGridSkeleton,
 } from '_entities/listing';
 import { Button, Card } from '_shared';
+import dogImg from '_assets/hero/dog.jpg';
+import catImg from '_assets/hero/cat.jpg';
+import rabbitImg from '_assets/hero/rabbit.jpg';
 import { useLanding } from '../hooks';
 
+// Shown in place of listing photos until there are three to fill the collage.
+const PLACEHOLDERS = [dogImg, catImg, rabbitImg];
+
 const HeroCollage = ({ images }: { images: string[] }) => {
-  const tiles = [0, 1, 2].map((i) => images[i]);
-  const emoji = ['🐕', '🐈', '🐇'];
+  const tiles = [0, 1, 2].map((i) => images[i] ?? PLACEHOLDERS[i]);
   const pos = [
     'left-0 top-6 w-[58%] rotate-[-4deg]',
     'right-0 top-0 w-[46%] rotate-[5deg]',
@@ -27,19 +32,13 @@ const HeroCollage = ({ images }: { images: string[] }) => {
   ];
   return (
     <div className='relative mx-auto aspect-square w-full max-w-md' aria-hidden>
-      <div className='absolute inset-8 rounded-full bg-sage-200/60 blur-3xl' />
+      <div className='absolute inset-8 rounded-full bg-sage-200/60 dark:bg-sage-800/30 blur-3xl' />
       {tiles.map((src, i) => (
         <div
           key={i}
-          className={`absolute aspect-[4/5] overflow-hidden rounded-2xl border-4 border-card bg-sage-100 shadow-lift ${pos[i]}`}
+          className={`absolute aspect-[4/5] overflow-hidden rounded-2xl border-4 border-card bg-sage-100 dark:bg-sage-900/40 shadow-lift ${pos[i]}`}
         >
-          {src ? (
-            <img src={src} alt='' className='h-full w-full object-cover' />
-          ) : (
-            <div className='flex h-full items-center justify-center text-6xl'>
-              {emoji[i]}
-            </div>
-          )}
+          <img src={src} alt='' className='h-full w-full object-cover' />
         </div>
       ))}
       <span className='absolute -left-2 bottom-10 animate-float rounded-full bg-card px-3 py-2 text-sm font-semibold shadow-lift'>
@@ -61,7 +60,7 @@ const Step = ({
   text: string;
 }) => (
   <Card className='relative p-6'>
-    <span className='absolute right-5 top-4 font-display text-5xl font-black text-sage-100'>
+    <span className='absolute right-5 top-4 font-display text-5xl font-black text-sage-100 dark:text-sage-900/60'>
       {n}
     </span>
     <span className='mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary [&_svg]:h-6 [&_svg]:w-6'>
@@ -204,7 +203,7 @@ export const Landing = () => {
       </section>
 
       {/* How it works */}
-      <section className='bg-sage-50 py-14 sm:py-20'>
+      <section className='bg-sage-50 dark:bg-sage-900/30 py-14 sm:py-20'>
         <div className='container'>
           <h2 className='mb-2 text-center text-3xl font-extrabold'>
             {t('landing.howTitle')}
@@ -237,9 +236,9 @@ export const Landing = () => {
 
       {/* Lost & found + shelters */}
       <section className='container grid gap-5 py-14 sm:py-20 md:grid-cols-2'>
-        <Card className='flex flex-col justify-between gap-6 overflow-hidden bg-gradient-to-br from-terracotta-50 to-card p-7'>
+        <Card className='flex flex-col justify-between gap-6 overflow-hidden bg-gradient-to-br from-terracotta-50 dark:from-terracotta-700/15 to-card p-7'>
           <div>
-            <span className='mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-terracotta-100 text-terracotta-700'>
+            <span className='mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-terracotta-100 dark:bg-terracotta-700/25 text-terracotta-700 dark:text-terracotta-500'>
               <SearchCheck className='h-6 w-6' />
             </span>
             <h2 className='text-2xl font-extrabold'>
@@ -249,7 +248,7 @@ export const Landing = () => {
               {t('landing.lostText')}
             </p>
             {lostCount > 0 && (
-              <p className='mt-3 text-sm font-semibold text-terracotta-700'>
+              <p className='mt-3 text-sm font-semibold text-terracotta-700 dark:text-terracotta-500'>
                 {t('landing.lostCount', { count: lostCount })}
               </p>
             )}
@@ -265,9 +264,9 @@ export const Landing = () => {
             </Button>
           </div>
         </Card>
-        <Card className='flex flex-col justify-between gap-6 bg-gradient-to-br from-sage-100 to-card p-7'>
+        <Card className='flex flex-col justify-between gap-6 bg-gradient-to-br from-sage-100 dark:from-sage-900/50 to-card p-7'>
           <div>
-            <span className='mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-sage-200 text-primary'>
+            <span className='mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-sage-200 dark:bg-sage-800/60 text-primary'>
               <BadgeCheck className='h-6 w-6' />
             </span>
             <h2 className='text-2xl font-extrabold'>
@@ -287,7 +286,7 @@ export const Landing = () => {
 
       {/* Stories */}
       {stories.length > 0 && (
-        <section className='bg-sage-50 py-14 sm:py-20'>
+        <section className='bg-sage-50 dark:bg-sage-900/30 py-14 sm:py-20'>
           <div className='container'>
             <div className='mb-8 flex items-end justify-between gap-4'>
               <h2 className='text-3xl font-extrabold'>

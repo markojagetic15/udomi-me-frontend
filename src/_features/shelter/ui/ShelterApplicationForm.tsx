@@ -37,6 +37,20 @@ const schema = (t: (k: string) => string) =>
       .url(t('validation.urlInvalid'))
       .optional(),
     shelter_phone: yup.string().trim().max(30).optional(),
+    // Checksum is verified by the server (INVALID_IBAN).
+    shelter_iban: yup
+      .string()
+      .trim()
+      .matches(/^[A-Za-z]{2}\d{2}[A-Za-z0-9 ]{11,38}$/, {
+        message: t('shelter.ibanInvalid'),
+        excludeEmptyString: true,
+      })
+      .optional(),
+    shelter_donation_url: yup
+      .string()
+      .trim()
+      .url(t('validation.urlInvalid'))
+      .optional(),
   });
 
 const Status = ({ status }: { status: Me['shelter_status'] }) => {
@@ -49,7 +63,7 @@ const Status = ({ status }: { status: Me['shelter_status'] }) => {
     );
   if (status === 'pending')
     return (
-      <p className='flex items-center gap-2 rounded-lg bg-terracotta-50 p-3 text-sm font-medium text-terracotta-700'>
+      <p className='flex items-center gap-2 rounded-lg bg-terracotta-50 dark:bg-terracotta-700/15 p-3 text-sm font-medium text-terracotta-700 dark:text-terracotta-500'>
         <Clock className='h-5 w-5' /> {t('shelter.statusPending')}
       </p>
     );
@@ -78,6 +92,8 @@ export const ShelterApplicationForm = ({ me }: { me: Me }) => {
       shelter_description: me.shelter_description ?? '',
       shelter_website: me.shelter_website ?? '',
       shelter_phone: me.shelter_phone ?? '',
+      shelter_iban: me.shelter_iban ?? '',
+      shelter_donation_url: me.shelter_donation_url ?? '',
     },
   });
 
@@ -88,6 +104,8 @@ export const ShelterApplicationForm = ({ me }: { me: Me }) => {
           ...v,
           shelter_website: v.shelter_website || undefined,
           shelter_phone: v.shelter_phone || undefined,
+          shelter_iban: v.shelter_iban || undefined,
+          shelter_donation_url: v.shelter_donation_url || undefined,
         })
       )}
       className='flex flex-col gap-4'
@@ -139,6 +157,37 @@ export const ShelterApplicationForm = ({ me }: { me: Me }) => {
           maxLength={2000}
         />
       </FormField>
+      <div className='rounded-xl border p-4'>
+        <p className='font-semibold'>{t('shelter.donationsTitle')}</p>
+        <p className='mb-4 text-sm text-muted-foreground'>
+          {t('shelter.donationsHint')}
+        </p>
+        <div className='grid gap-4 sm:grid-cols-2'>
+          <FormField
+            label={t('shelter.iban')}
+            optional={t('common.optional')}
+            error={errors.shelter_iban?.message}
+          >
+            <Input
+              {...register('shelter_iban')}
+              placeholder='HR12 3456 7890 1234 5678 9'
+              autoComplete='off'
+            />
+          </FormField>
+          <FormField
+            label={t('shelter.donationUrl')}
+            optional={t('common.optional')}
+            error={errors.shelter_donation_url?.message}
+            hint={t('shelter.donationUrlHint')}
+          >
+            <Input
+              {...register('shelter_donation_url')}
+              type='url'
+              placeholder='https://'
+            />
+          </FormField>
+        </div>
+      </div>
       <div className='flex flex-wrap gap-2'>
         <Button type='submit' loading={isPending}>
           {me.account_type === 'shelter'

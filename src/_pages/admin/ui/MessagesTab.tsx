@@ -97,7 +97,7 @@ export const MessagesTab = () => {
         </CardContent>
       </Card>
 
-      <Card className='h-fit bg-sage-50'>
+      <Card className='h-fit bg-sage-50 dark:bg-sage-900/30'>
         <CardContent className='flex gap-3 p-5 text-sm text-muted-foreground'>
           <Info className='mt-0.5 h-5 w-5 shrink-0 text-primary' />
           <div className='flex flex-col gap-2'>

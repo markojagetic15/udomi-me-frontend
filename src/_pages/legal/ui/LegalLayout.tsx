@@ -11,7 +11,7 @@ export const LEGAL = {
     en: "a private individual - the site's owner and author",
   },
   email: 'info@udomi-me.com',
-  effective: '27.10.2026',
+  effective: '28.10.2026',
 };
 
 export const LegalLayout = ({

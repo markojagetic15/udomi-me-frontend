@@ -26,6 +26,7 @@ import {
   DropdownMenuTrigger,
 } from '_shared';
 import {
+  doneKind,
   Listing,
   useDeleteListing,
   useSetListingActive,
@@ -48,7 +49,7 @@ export const OwnerActions = ({
     onSuccess: afterDelete,
   });
   const { setListingActive } = useSetListingActive();
-  const kind = listing.listing_type === 'adoption' ? 'adopted' : 'reunited';
+  const kind = doneKind(listing.listing_type);
 
   return (
     <div className='flex gap-2'>

@@ -16,6 +16,9 @@ export interface PublicUser {
   shelter_description: string | null;
   shelter_website: string | null;
   shelter_phone: string | null;
+  // Donation details, verified shelters only.
+  shelter_iban: string | null;
+  shelter_donation_url: string | null;
   created_at: string;
 }
 
@@ -25,7 +28,11 @@ export interface Me {
   first_name: string;
   last_name: string;
   email: string;
+  // Private; prefills the contact phone on new listings.
+  phone: string | null;
   is_verified: boolean;
+  // Two-factor login on (required for admins to use the admin panel).
+  totp_enabled: boolean;
   // True once the server can send email — then posting/messaging needs is_verified.
   verification_required: boolean;
   role: 'user' | 'admin';
@@ -39,6 +46,8 @@ export interface Me {
   shelter_city: string | null;
   shelter_website: string | null;
   shelter_phone: string | null;
+  shelter_iban: string | null;
+  shelter_donation_url: string | null;
   created_at: string;
   favorite_listings: Listing[];
   interested_listings: Listing[];
@@ -67,3 +76,6 @@ export const initials = (name: string) =>
     .slice(0, 2)
     .map((w) => w[0]?.toUpperCase())
     .join('');
+
+export const hasDonations = (u: PublicUser | null | undefined) =>
+  !!u && !!(u.shelter_iban || u.shelter_donation_url);

@@ -1,13 +1,16 @@
 import * as React from 'react';
+import QRCode from 'qrcode';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useTranslation } from 'react-i18next';
-import { Camera, Download, Trash2 } from 'lucide-react';
+import { Camera, Download, ShieldCheck, Trash2 } from 'lucide-react';
 import {
   Me,
   useChangePassword,
   useDeleteMe,
   useExportMe,
+  useSetup2fa,
+  useToggle2fa,
   useUpdateMe,
   UserAvatar,
 } from '_entities/user';
@@ -41,10 +44,15 @@ import {
   toast,
 } from '_shared';
 
+// Same rule as a listing's phone (listing-form schema, backend DTOs).
+const PHONE_RE = /^[0-9 ()+\-/]{6,30}$/;
+
 const ProfileCard = ({ me }: { me: Me }) => {
   const { t } = useTranslation();
   const [first, setFirst] = React.useState(me.first_name);
   const [last, setLast] = React.useState(me.last_name);
+  const [phone, setPhone] = React.useState(me.phone ?? '');
+  const phoneInvalid = !!phone.trim() && !PHONE_RE.test(phone.trim());
   const [uploading, setUploading] = React.useState(false);
   const fileRef = React.useRef<HTMLInputElement>(null);
   const { updateMe, isPending } = useUpdateMe();
@@ -69,8 +77,12 @@ const ProfileCard = ({ me }: { me: Me }) => {
           className='flex flex-col gap-5'
           onSubmit={(e) => {
             e.preventDefault();
-            if (first.trim() && last.trim())
-              updateMe({ first_name: first.trim(), last_name: last.trim() });
+            if (first.trim() && last.trim() && !phoneInvalid)
+              updateMe({
+                first_name: first.trim(),
+                last_name: last.trim(),
+                phone: phone.trim() || null,
+              });
           }}
         >
           <div className='flex items-center gap-4'>
@@ -126,6 +138,21 @@ const ProfileCard = ({ me }: { me: Me }) => {
           </div>
           <FormField label={t('auth.email')} hint={t('settings.emailHint')}>
             <Input value={me.email} disabled />
+          </FormField>
+          <FormField
+            label={t('listingForm.phone')}
+            optional={t('common.optional')}
+            hint={t('settings.phoneHint')}
+            error={phoneInvalid ? t('validation.phoneInvalid') : undefined}
+          >
+            <Input
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              type='tel'
+              inputMode='tel'
+              placeholder='+385 91 234 5678'
+              maxLength={30}
+            />
           </FormField>
           <Button type='submit' className='self-start' loading={isPending}>
             {t('common.save')}
@@ -235,6 +262,161 @@ const PasswordCard = () => {
   );
 };
 
+// Authenticator-app codes at login. Turning it on: get a secret (QR + text),
+// confirm with a code. Turning it off needs a current code too.
+const TwoFactorCard = ({ me }: { me: Me }) => {
+  const { t } = useTranslation();
+  const [code, setCode] = React.useState('');
+  const [qr, setQr] = React.useState('');
+  const [serverError, setServerError] = React.useState('');
+  const onError = (e: unknown) => {
+    setCode('');
+    setServerError(errorMessage(e, t));
+  };
+  const {
+    setup2fa,
+    setup,
+    reset,
+    isPending: settingUp,
+  } = useSetup2fa({
+    onError,
+  });
+  const done = (message: string) => () => {
+    setCode('');
+    setServerError('');
+    reset();
+    toast.success(message);
+  };
+  const enable = useToggle2fa('enable', {
+    onSuccess: done(t('settings.twoFactorEnabled')),
+    onError,
+  });
+  const disable = useToggle2fa('disable', {
+    onSuccess: done(t('settings.twoFactorDisabled')),
+    onError,
+  });
+
+  React.useEffect(() => {
+    if (!setup) return setQr('');
+    QRCode.toDataURL(setup.otpauth_url, { margin: 1, width: 200 }).then(setQr);
+  }, [setup]);
+
+  const codeInput = (
+    <Input
+      value={code}
+      onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+      inputMode='numeric'
+      autoComplete='one-time-code'
+      placeholder='123456'
+      className='max-w-[10rem] text-center font-mono tracking-[0.3em]'
+    />
+  );
+  const submit = (toggle: typeof enable.toggle2fa) => (e: React.FormEvent) => {
+    e.preventDefault();
+    setServerError('');
+    toggle({ code });
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className='flex items-center gap-2'>
+          <ShieldCheck className='size-5' /> {t('settings.twoFactor')}
+        </CardTitle>
+        <CardDescription>
+          {me.totp_enabled
+            ? t('settings.twoFactorOnHint')
+            : t('settings.twoFactorHint')}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className='flex max-w-md flex-col gap-4'>
+        {me.totp_enabled ? (
+          <form
+            onSubmit={submit(disable.toggle2fa)}
+            className='flex flex-col gap-3'
+          >
+            <Label>{t('settings.twoFactorDisableLabel')}</Label>
+            {codeInput}
+            {serverError && (
+              <p className='text-sm font-medium text-destructive'>
+                {serverError}
+              </p>
+            )}
+            <Button
+              type='submit'
+              variant='outline'
+              className='self-start'
+              loading={disable.isPending}
+              disabled={code.length !== 6}
+            >
+              {t('settings.twoFactorDisable')}
+            </Button>
+          </form>
+        ) : setup ? (
+          <form
+            onSubmit={submit(enable.toggle2fa)}
+            className='flex flex-col gap-3'
+          >
+            <p className='text-sm'>{t('settings.twoFactorScan')}</p>
+            {qr && (
+              <img
+                src={qr}
+                alt=''
+                width={200}
+                height={200}
+                className='rounded-lg border bg-white p-2'
+              />
+            )}
+            <p className='text-sm text-muted-foreground'>
+              {t('settings.twoFactorManual')}{' '}
+              <code className='break-all rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground'>
+                {setup.secret}
+              </code>
+            </p>
+            <Label>{t('settings.twoFactorConfirmLabel')}</Label>
+            {codeInput}
+            {serverError && (
+              <p className='text-sm font-medium text-destructive'>
+                {serverError}
+              </p>
+            )}
+            <div className='flex gap-2'>
+              <Button
+                type='submit'
+                loading={enable.isPending}
+                disabled={code.length !== 6}
+              >
+                {t('settings.twoFactorEnable')}
+              </Button>
+              <Button type='button' variant='ghost' onClick={() => reset()}>
+                {t('common.cancel')}
+              </Button>
+            </div>
+          </form>
+        ) : (
+          <>
+            {serverError && (
+              <p className='text-sm font-medium text-destructive'>
+                {serverError}
+              </p>
+            )}
+            <Button
+              className='self-start'
+              loading={settingUp}
+              onClick={() => {
+                setServerError('');
+                setup2fa();
+              }}
+            >
+              {t('settings.twoFactorSetup')}
+            </Button>
+          </>
+        )}
+      </CardContent>
+    </Card>
+  );
+};
+
 const PrivacyCard = ({ me }: { me: Me }) => {
   const { t } = useTranslation();
   const { exportMe, isPending: exporting } = useExportMe();
@@ -326,6 +508,7 @@ export const SettingsTab = ({ me }: { me: Me }) => {
         <ProfileCard me={me} />
         <PreferencesCard me={me} />
         <PasswordCard />
+        <TwoFactorCard me={me} />
       </div>
       <div className='flex flex-col gap-5'>
         <Card>

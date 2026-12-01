@@ -10,6 +10,8 @@ export interface ShelterInput {
   shelter_description: string;
   shelter_website?: string;
   shelter_phone?: string;
+  shelter_iban?: string;
+  shelter_donation_url?: string;
 }
 
 export const useApplyShelter = ({

@@ -3,6 +3,7 @@ import { useAdminStats } from '_entities/admin';
 
 export const ADMIN_TABS = [
   'overview',
+  'approvals',
   'reports',
   'pets',
   'users',

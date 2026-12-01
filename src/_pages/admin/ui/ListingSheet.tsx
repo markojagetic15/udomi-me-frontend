@@ -23,7 +23,11 @@ import {
   SheetTitle,
   Spinner,
 } from '_shared';
-import { DeleteListingDialog, ListingStatusBadge } from './parts';
+import {
+  DeleteListingDialog,
+  ListingStatusBadge,
+  ReviewListingButtons,
+} from './parts';
 import { ActionRow } from './ActivityTab';
 
 export const ListingSheet = ({
@@ -124,6 +128,21 @@ export const ListingSheet = ({
                   {l.user.email}
                 </span>
               </button>
+            )}
+
+            {l.review_status !== 'approved' && (
+              <div className='flex flex-wrap items-center gap-2 rounded-lg border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/40 p-3 text-sm text-amber-900 dark:text-amber-200'>
+                <span className='mr-auto'>
+                  {l.review_status === 'pending'
+                    ? t(
+                        `admin.reviewReason.${l.review_reason ?? 'first_listing'}`
+                      )
+                    : t('admin.rejectedNote', {
+                        reason: l.rejection_reason || '-',
+                      })}
+                </span>
+                <ReviewListingButtons listing={l} />
+              </div>
             )}
 
             <div className='flex flex-wrap gap-2'>

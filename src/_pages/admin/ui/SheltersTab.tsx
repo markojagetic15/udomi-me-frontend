@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { BadgeCheck, Check, X } from 'lucide-react';
 import { Button, Card, EmptyState, Spinner } from '_shared';
 import { useSheltersTab } from '../hooks';
+import { CreateShelterDialog } from './ShelterDialogs';
 
 export const SheltersTab = ({
   onOpenUser,
@@ -11,8 +12,28 @@ export const SheltersTab = ({
   const { t } = useTranslation();
   const p = useSheltersTab();
   if (p.isLoading) return <Spinner />;
-  if (!p.shelters.length)
-    return <EmptyState icon={<BadgeCheck />} title={t('admin.noShelters')} />;
+  return (
+    <div className='flex flex-col gap-4'>
+      <div className='flex justify-end'>
+        <CreateShelterDialog />
+      </div>
+      {p.shelters.length ? (
+        <PendingShelters p={p} onOpenUser={onOpenUser} />
+      ) : (
+        <EmptyState icon={<BadgeCheck />} title={t('admin.noShelters')} />
+      )}
+    </div>
+  );
+};
+
+const PendingShelters = ({
+  p,
+  onOpenUser,
+}: {
+  p: ReturnType<typeof useSheltersTab>;
+  onOpenUser: (id: string) => void;
+}) => {
+  const { t } = useTranslation();
   return (
     <div className='grid gap-3 lg:grid-cols-2'>
       {p.shelters.map((s) => (

@@ -15,10 +15,13 @@ import {
 export const useListingForm = ({
   listing,
   initialType,
+  contact,
   onValid,
 }: {
   listing?: Listing;
   initialType?: ListingType;
+  // New listings: prefill phone/email from the poster's profile.
+  contact?: Pick<ListingFormValues, 'phone_number' | 'email'>;
   onValid: (input: ReturnType<typeof formToInput>) => void;
 }) => {
   const { t } = useTranslation();
@@ -27,7 +30,7 @@ export const useListingForm = ({
     resolver: yupResolver(schema) as unknown as Resolver<ListingFormValues>,
     defaultValues: listing
       ? listingToForm(listing)
-      : emptyListingForm(initialType),
+      : { ...emptyListingForm(initialType), ...contact },
     mode: 'onTouched',
   });
 

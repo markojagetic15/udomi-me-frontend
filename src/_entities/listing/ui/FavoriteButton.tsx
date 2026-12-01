@@ -43,7 +43,7 @@ export const FavoriteButton = ({
         isFavorite ? t('listing.removeFavourite') : t('listing.addFavourite')
       }
       className={cn(
-        'flex items-center justify-center rounded-full bg-white/90 shadow-sm backdrop-blur transition hover:scale-110 hover:bg-white active:scale-95',
+        'flex items-center justify-center rounded-full bg-white/90 dark:bg-card/90 shadow-sm backdrop-blur transition hover:scale-110 hover:bg-white dark:hover:bg-card active:scale-95',
         size === 'sm' ? 'h-9 w-9' : 'h-11 w-11 border',
         className
       )}

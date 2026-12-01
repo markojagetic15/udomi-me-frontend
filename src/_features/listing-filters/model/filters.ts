@@ -171,7 +171,12 @@ export const savedFiltersToUrl = (saved: Record<string, unknown>): string => {
   }
   if (saved.radius_km) sp.set('radius', String(saved.radius_km));
   FLAG_FILTERS.forEach((f) => saved[f] && sp.set(f, '1'));
-  const path = type === 'adoption' ? '/browse' : `/lost-found?type=${type}`;
+  const path =
+    type === 'adoption'
+      ? '/browse'
+      : type === 'foster'
+        ? '/foster'
+        : `/lost-found?type=${type}`;
   const qs = sp.toString();
   return qs ? `${path}${path.includes('?') ? '&' : '?'}${qs}` : path;
 };

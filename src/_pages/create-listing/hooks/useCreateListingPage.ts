@@ -1,19 +1,53 @@
+import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useGlobalContext } from '_app';
 import { useCreateListing, ListingType } from '_entities/listing';
-import { useListingForm } from '_features/listing-form';
+import { AdminPoster, useListingForm } from '_features/listing-form';
 
 export const useCreateListingPage = () => {
   const navigate = useNavigate();
+  const { user, isAdmin } = useGlobalContext();
   const [searchParams] = useSearchParams();
   const t = searchParams.get('type');
   const initialType: ListingType =
-    t === 'lost' || t === 'found' ? t : 'adoption';
+    t === 'lost' || t === 'found' || t === 'foster' ? t : 'adoption';
+  // Admin: post as a shelter (?shelter=<id> preselects it from the admin panel).
+  const [poster, setPoster] = useState<AdminPoster>({
+    shelterId: searchParams.get('shelter') ?? '',
+    sourceUrl: '',
+  });
   const { createListing, isPending } = useCreateListing({
     onSuccess: (l) => navigate(`/animal/${l.id}`),
   });
   const { form, submit, listingType } = useListingForm({
     initialType,
-    onValid: createListing,
+    // Not for admins: they usually post for a shelter, not as themselves.
+    contact:
+      user && !isAdmin
+        ? {
+            phone_number: user.phone ?? user.shelter_phone ?? '',
+            email: user.email,
+          }
+        : undefined,
+    onValid: (input) =>
+      createListing(
+        isAdmin
+          ? {
+              ...input,
+              on_behalf_of: poster.shelterId || undefined,
+              source_url: poster.sourceUrl.trim() || undefined,
+            }
+          : input
+      ),
   });
-  return { form, submit, listingType, isPending, cancel: () => navigate(-1) };
+  return {
+    form,
+    submit,
+    listingType,
+    isPending,
+    isAdmin,
+    poster,
+    setPoster,
+    cancel: () => navigate(-1),
+  };
 };
